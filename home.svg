@@ -1,0 +1,29 @@
+<svg class="landscape" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260">
+<defs>
+<linearGradient id="a" x2="0" y2="1"><stop stop-color="#ffca66"/><stop offset="1" stop-color="#ffe5a9"/></linearGradient>
+<g id="p"><path fill="#416e52" d="M-6 0Q6-78 0-146Q12-87 4 0"/>
+<path fill="#217058" d="M0-142Q-46-159-68-99Q-39-130 0-142Q-30-127-24-83Q-10-122 0-142Q35-128 48-91Q56-142 0-142Q40-163 73-127Q54-174 0-142Q21-184 44-181Q12-194 0-142Q-10-186-53-177Q-21-167 0-142Q-62-180-81-137Q-45-156 0-142"/></g>
+<g id="w"><rect width="28" height="42" fill="#995034"/><path fill="var(--window,#254e46)" d="M3 3H25V39H3z"/><path stroke="#ffdc92" stroke-width="2" d="M14 3V39M3 20H25"/></g>
+<pattern id="t" width="9" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-29)"><rect width="9" height="8" fill="#df7045"/><path stroke="#b44b2e" d="M0 0H9M1 0V8"/></pattern>
+</defs>
+<g class="stars"></g><g class="orbit"><g class="sun"><circle r="29" fill="url(#a)"/><circle class="rays" r="36" stroke="#ffce64" stroke-width="8" stroke-dasharray="3 11.14" fill="none"/></g><path class="moon" fill="#fff5cb" d="M9-23A25 25 0 1 0 25 12A24 24 0 0 1 9-23"/></g>
+<g class="clouds"><path fill="#fffdf1" d="M72 97q6-12 21-9q12-30 37-7q17-4 22 9q18-1 20 7zM286 66q6-10 17-9q15-23 32-3q15-3 23 12z"/></g><g class="flock"></g>
+<g class="ground">
+<path fill="#b6d7ad" d="M0 260Q86 112 222 138T420 93V260"/>
+<path fill="#80b48a" d="M19 260Q64 143 192 166T420 121V260"/>
+<g class="palm"><use href="#p" transform="translate(356 231) scale(1.1)"/></g><g class="palm"><use href="#p" transform="translate(107 237) scale(.68)"/></g>
+<path fill="#ffebbb" d="M138 225V143L191 97H288L321 139V225"/>
+<path fill="#e8ae72" d="M191 97H288L321 139V225H243V143"/>
+<path fill="#a85938" d="M266 107V77H284V107Z"/><rect x="263" y="74" width="24" height="6" rx="1" fill="#803c2c"/>
+<g class="smoke" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"><path d="M275 72c-15-13 14-15 2-26"/><path d="M275 72c12-9-13-14 2-26"/></g>
+<path fill="url(#t)" d="M191 95H292L332 145H235Z"/>
+<path fill="none" stroke="#903e29" stroke-width="7" d="M126 146L191 94L240 145H332"/>
+<use href="#w" x="175" y="132"/><use href="#w" x="267" y="150"/>
+<path fill="#fff1ca" d="M121 181H337V235H121z"/><path fill="#ebb377" d="M232 181H337V235H232z"/>
+<path fill="url(#t)" d="M132 158H326L351 185H106Z"/><path stroke="#883c29" stroke-width="5" d="M106 185H351"/>
+<use href="#w" x="142" y="192"/><use href="#w" x="264" y="192"/>
+<path fill="#854028" d="M190 235V192H222V235"/><path stroke="#fff1cc" stroke-width="7" d="M235 186V235M321 186V235"/>
+<path fill="#47875d" d="M0 260Q48 209 73 221Q76 178 107 202Q126 183 148 222Q179 209 187 240H250Q253 207 285 218Q305 183 340 205Q378 145 420 188V260"/>
+<path fill="#19664e" d="M28 260Q73 223 95 238Q111 209 138 240L202 260M232 260Q274 219 324 237Q341 207 361 218Q384 187 420 203V260"/>
+<path fill="#fbd794" d="M184 232H228Q210 247 270 260H136Q211 246 184 232"/>
+</g><text class="rooster" x="143" y="235" font-size="38">🐓</text><g class="weatherFX"></g></svg>
