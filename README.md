@@ -1,5 +1,17 @@
 # GharOS household accounts
 
+## Run the full app
+
+On Windows, double-click Open-GharOS.cmd to start without any keys. The launcher opens the first available port from 3150 to 3159. Keep the terminal open. For manual setup, install Node.js 24 and run npm ci once. Run node server.js for local mode, then visit the address printed by the server. The server is required for accounts, shared households and receipt recognition. Opening index.html directly opens the browser-only version. To use AI services, see Connected mode below.
+
+- Choose Create home and set a budget, or opt into the sample budget. Sign in again to recover the same household.
+- In Shopping, plan items and mark them bought to record actual costs and optionally restock. Estimates do not reduce the balance.
+- In Expenses, search by member or description, filter categories, and export the filtered list. Owners and the original author can correct or void ordinary expenses. Financial corrections do not reverse pantry changes. Meal savings are kept separate.
+- In Scan receipt, upload a clear English receipt with one item and price per line. Local Tesseract OCR suggests items and a total. Verify them before confirming. Amounts use whole rupees. Fridge photos without a configured vision provider stay in the browser for manual entry.
+- In Fridge Rescue, enter remaining quantities after cooking. Enter 0 to remove an exhausted batch. Confirming updates inventory, balance and savings together.
+- Signed-in routes include /inventory, /shopping, /expenses, /plan, /rescue and /family. Browser back, forward and refresh work on these routes.
+
+
 Start the current Node 24 server with node server.js for local accounts without connected AI. For Sarvam use the Windows launcher below. Restart an older running server first. Visit http://127.0.0.1:3150 and choose Create home. Pick a username and a unique passphrase of at least 12 characters. There is no email recovery. You can start empty or opt into the demo budget. Existing browser-only records stay separate.
 
 In Family choose Invite someone. Give the single-use code privately to a trusted household member. Codes expire in 24 hours. Use Join home from a different browser profile on the same computer, or sign out first. Sessions in the same browser profile share a cookie and last up to 12 hours. A password change signs out other sessions.
@@ -13,7 +25,7 @@ The database lives in .gharos/accounts.sqlite. Keep it private and backed up. Pa
 
 # GharOS · Sarvam voice demo
 
-Use Node.js 24 and Chrome on Windows. Double-click Start-GharOS.cmd. The launcher installs missing production dependencies, then reads SARVAM_API_KEY from the environment or .env. Without either it asks for a hidden key for this session. Keep the terminal open and visit http://127.0.0.1:3150. The key stays on the local server. Do not share .env or record the key.
+Use Node.js 24 and Chrome on Windows. Double-click Start-GharOS.cmd. The launcher installs missing production dependencies, then reads SARVAM_API_KEY from the environment or .env. Without either it asks for a hidden key for this session. Keep the terminal open and use the browser tab that opens automatically. The key stays on the local server. Do not share .env or record the key.
 
 1. Sign in or create a home with the example budget. Choose हिन्दी and check for Sarvam AI next to the orb. The label indicates configuration only.
 2. Click the orb, click Speak now, allow microphone access, say “आज का बजट कितना है?” and click Stop & send.
@@ -30,7 +42,7 @@ Ghar ka hisaab. Ghar ki bachat.
 Open GharOS.html in Chrome for the sample family. Settings resets the demo. Storage is local to the browser and origin. The file and server versions have independent data.
 
 ## Connected mode
-Use Node 24, run npm ci, then npm start and open http://127.0.0.1:3150. Optional .env entries are SARVAM_API_KEY for extracting items and totals from voice transcripts or typed entries, and OPENAI_API_KEY for photos. Restart after changing keys. Never commit .env. The server binds to loopback only. Speech recognition may send audio to the browser vendor. Use sample receipts without personal information. Selecting a photo in connected mode submits it for recognition. Browser speech and playback depend on installed voices, microphone permissions and network availability.
+Use Node 24, run npm ci, then npm start and open http://127.0.0.1:3150. Optional .env entries are SARVAM_API_KEY for extracting items and totals from voice transcripts or typed entries, and OPENAI_API_KEY for fridge photos. Restart after changing keys. Never commit .env. The server binds to loopback only. Speech recognition may send audio to the browser vendor. Use sample receipts without personal information. Receipt scanning runs on the local server. Selecting a fridge photo with vision enabled sends it to OpenAI. Browser speech and playback depend on installed voices, microphone permissions and network availability.
 
 ## Demo
 1. Open Survival Mode. The sample family needs to stretch ₹2,500 across 12 days. ₹1,100 is reserved, leaving ₹116 today. The final eight days get one extra rupee each.
