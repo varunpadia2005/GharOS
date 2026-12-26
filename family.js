@@ -1,5 +1,5 @@
-let accountData=null,me=null,saving=false
-const online=location.protocol!=='file:'
+let visionEnabled=false,accountData=null,me=null,saving=false
+const online=location.protocol!=='file:'&&!location.pathname.endsWith('/GharOS.html')
 const owner=()=>me?.role==='Owner'
 const viewer=()=>me?.role==='Viewer'
 async function api(action,payload={}){
@@ -54,10 +54,11 @@ function adopt(data){
  s.members=data.people.map(x=>x.name)
 }
 async function enterAccount(data){
+ page=routeIndex()
  adopt(data)
  lang=me.lang
  document.body.classList.remove('gate')
- sarvamEnabled=await fetch('/voice/config').then(r=>r.json()).then(c=>c.enabled).catch(()=>false)
+ sarvamEnabled=await fetch('/voice/config').then(r=>r.json()).then(c=>{visionEnabled=!!c.vision;return c.enabled}).catch(()=>false)
  render()
 }
 async function boot(){
@@ -82,7 +83,7 @@ setInterval(refreshAccount,7000)
 window.addEventListener('focus',refreshAccount)
 async function signOut(){
  if(saving)return
- try{if(me)await api('logout');location.reload()}catch{alert('Could not sign out. Reconnect and try again.')}
+ try{if(me)await api('logout');location.replace('/')}catch{alert('Could not sign out. Reconnect and try again.')}
 }
 async function changeAccount(action,payload){
  try{
@@ -95,7 +96,7 @@ async function changeAccount(action,payload){
 async function saveAccount(kind,extra){
  const payload={version:accountData.version}
  if(kind==='budget')for(const k of ['balance','bills','travel','minimum','reserve','end'])payload[k]=s[k]
- if(kind==='entry')Object.assign(payload,{name:s.log[0].name,cost:s.log[0].cost,stock:s.stock})
+ if(kind==='entry')Object.assign(payload,{name:s.log[0].name,cost:s.log[0].cost,stock:s.stock,kind:s.log[0].kind,category:s.log[0].category})
  saving=true
  modal.close()
  root.inert=nav.inert=true

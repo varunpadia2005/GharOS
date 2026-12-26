@@ -106,3 +106,18 @@ button:disabled{opacity:.55;cursor:default}
 .signin{padding:22px 18px}
 .tabs button{font-size:12px}
 }
+.block{margin-top:22px}
+.flexible{flex-wrap:wrap;gap:10px}
+.flexible>div{min-width:0;overflow-wrap:anywhere}
+.filters{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+.filters input{flex:2;min-width:150px;margin:0}
+.filters select{flex:1;min-width:120px;margin:0}
+.stockWarning{color:#98500b}
+fieldset{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+fieldset label{margin:4px 0}
+legend{font-weight:600}
+aside{overflow-y:auto}
+@media(max-width:540px){.flexible>.row{flex-wrap:wrap}.block .primary{padding:10px}.block h2{font-size:17px}}
+#reference{width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:#f6f8f5}
+.foot a{color:#116147;font-weight:600}
+dialog{max-height:90dvh;overflow-y:auto}

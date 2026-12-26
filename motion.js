@@ -8,7 +8,7 @@ function budgetCard(values,colors,sum){
   const jars=['Daily needs','Travel','Bills','Emergency'].map((label,i)=>{
     const deficit=i===0&&free<0
     const value=deficit?free:values[i]
-    const level=100*Math.abs(value)/sum
+    const level=Math.min(100,100*Math.abs(value)/sum)
     return `<div class="allocation ${deficit?'deficit':''}" style="--ink:${deficit?'#d74438':colors[i]}">
       <div class="glass" aria-hidden="true"><div class="liquid" style="height:${level}%"><div class="wave"></div></div></div>
       <small>${deficit?'Shortfall':label}</small><b>${counter('jar'+i,value)}</b></div>`
@@ -92,7 +92,7 @@ function animatePage(){
   },root)
 }
 function potScene(meal){
-  const emoji={paneer:'🧀',bread:'🍞',tomato:'🍅',rice:'🍚',milk:'🥛',atta:'🌾'}
+  const emoji={paneer:'🧀',bread:'🍞',tomato:'🍅',rice:'🍚',milk:'🥛',atta:'🌾',potato:'🥔',onion:'🧅',egg:'🥚',dal:'🫘'}
   return '<div class="cooking" aria-hidden="true">'+meal[1].map(k=>'<span>'+emoji[k]+'</span>').join('')+'<div class="pot"><i></i><i></i><i></i>'+icon('cooking-pot')+'</div></div>'
 }
 function animateMeal(){

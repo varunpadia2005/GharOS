@@ -1,3 +1,5 @@
+const operations=['correct','plan','buy','unplan']
+const applyOperation=require('./household')
 const {DatabaseSync}=require('node:sqlite')
 const {randomBytes,createHash,scrypt,timingSafeEqual}=require('node:crypto')
 const derive=require('node:util').promisify(scrypt)
@@ -44,7 +46,8 @@ function update(person,b){
  check(person.role!=='Viewer',403,'Viewers cannot change household data.')
  check(home.version===b.version,409,'The household changed. Latest data loaded. Please retry.')
  const data=JSON.parse(home.data)
- if(b.action==='budget'){
+ if(operations.includes(b.action))applyOperation(data,person,b,token())
+ else if(b.action==='budget'){
   check(person.role==='Owner',403,'Only the owner can set the budget.')
   for(const k of ['balance','bills','travel','reserve','minimum']){check(money(b[k]));data[k]=b[k]}
   check(Number.isInteger(b.end)&&b.end>day()&&b.end<=day()+365)
@@ -69,7 +72,8 @@ function update(person,b){
    }
   }
   data.balance-=b.cost
-  data.log.unshift({id:token(),byId:person.id,by:person.name,name:b.name,cost:b.cost,date:new Date().toLocaleDateString('en-IN'),at:Date.now(),quick:b.quick===true&&!b.meal})
+  const category=str(b.category,40)?b.category:'Other'
+  data.log.unshift({id:token(),category,kind:b.meal?'meal':b.kind==='inventory'?'inventory':'expense',meal:!!b.meal,saving:b.meal?b.saving:0,byId:person.id,by:person.name,name:b.name,cost:b.cost,date:new Date().toLocaleDateString('en-IN'),at:Date.now(),quick:b.quick===true&&!b.meal})
  }
  run('UPDATE homes SET data=?,version=version+1 WHERE id=?',JSON.stringify(data),person.home)
 }
@@ -135,7 +139,7 @@ async function account(req,res){
    return send(snapshot({id,handle,home}))
   }
   check(me&&b.id===me.id,401,'Please sign in again.')
-  if(['budget','entry','undo'].includes(a))update(me,b)
+  if(['budget','entry','undo',...operations].includes(a))update(me,b)
   else if(a==='profile'){
    check(str(b.name)&&['en','hi','bn'].includes(b.lang)&&['🌿','🌻','🪷','🐯','🦚','🌙','☀️','🦋'].includes(b.avatar))
    run('UPDATE people SET name=?,lang=?,avatar=? WHERE id=?',b.name.trim(),b.lang,b.avatar,me.id)

@@ -8,11 +8,13 @@ const assets = {
   '/living.js':'living.js',
   '/voice.js':'voice.js',
   '/family.js':'family.js',
+  '/household.js':'household.js',
+  '/workspace.js':'workspace.js',
   '/app.js':'app.js'
 }
 module.exports = assets
 if (require.main === module) {
-  const html = read('index.html')
+  const html = read('index.html').replace(/<script id="entrypoint">.*?<\/script>/,'')
     .replace('<!--sky-->',read('sky.css'))
     .replace(/<script src="([^"]+)"><\/script>/g, (_,src) =>
       '<script>'+(src==='/house.js'?'const houseSVG='+JSON.stringify(read('home.svg')):read(assets[src])).replace(/<\/script/gi,'<\\/script')+'</script>')

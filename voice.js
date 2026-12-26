@@ -31,6 +31,18 @@ async function sarvamRequest(path,body){
   return data
 }
 async function speakReply(text){
+  if(!sarvamEnabled){
+    const local=voicePanel()
+    local.textContent=text
+    if(window.speechSynthesis){
+      const msg=new SpeechSynthesisUtterance(text)
+      msg.lang=lang+'-IN'
+      speechSynthesis.cancel()
+      speechSynthesis.speak(msg)
+    }
+    setTimeout(()=>local.remove(),8000)
+    return
+  }
   stopReply()
   const id=replyId
   const panel=voicePanel()
@@ -61,7 +73,7 @@ function expenseReply(){
 }
 function answerVoice(input){
   if(!/बजट|बचे|बाकी|बैलेंस|budget|balance|left|বাজেট|বাকি/i.test(input))return false
-  $('status').textContent='Saaras v4 · '+input
+  $('status').textContent=(sarvamEnabled?'Saaras v4 · ':'')+input
   speakReply(phrase('You have '+s.balance+' rupees left. Today you can spend '+daily+' rupees.',
    'आपके पास '+s.balance+' रुपये बचे हैं। आज का बजट '+daily+' रुपये है।',
    'আপনার কাছে '+s.balance+' টাকা আছে। আজকের বাজেট '+daily+' টাকা।'))

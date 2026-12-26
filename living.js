@@ -1,5 +1,5 @@
 function morePages(){
-  show('More',btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings'))
+  show('More',btn('Shopping','go(6)','shopping-basket')+btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings'))
 }
 let recognition
 modal.addEventListener('close',()=>{recognition?.abort();recognition=null})
@@ -26,7 +26,7 @@ async function quickExpense(input){
   if(!match||!+match[2])return false
   const name=match[1].trim(),cost=+match[2]
   if(!name||/\b(?:kg|litre|gram|kilo|and)\b/i.test(name))return false
-  logItem(name,cost)
+  logItem(name,cost,'expense',$('category')?.value||'Groceries')
   page=0
   if(!await save('entry',{quick:true}))return true
   const record=s.log[0]

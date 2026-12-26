@@ -160,7 +160,22 @@ button:disabled{opacity:.55;cursor:default}
 .signin{padding:22px 18px}
 .tabs button{font-size:12px}
 }
-</style><aside id="nav"></aside><main id="root"></main><dialog id="modal"></dialog><script>/**
+.block{margin-top:22px}
+.flexible{flex-wrap:wrap;gap:10px}
+.flexible>div{min-width:0;overflow-wrap:anywhere}
+.filters{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+.filters input{flex:2;min-width:150px;margin:0}
+.filters select{flex:1;min-width:120px;margin:0}
+.stockWarning{color:#98500b}
+fieldset{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+fieldset label{margin:4px 0}
+legend{font-weight:600}
+aside{overflow-y:auto}
+@media(max-width:540px){.flexible>.row{flex-wrap:wrap}.block .primary{padding:10px}.block h2{font-size:17px}}
+#reference{width:100%;max-height:200px;object-fit:contain;border-radius:10px;background:#f6f8f5}
+.foot a{color:#116147;font-weight:600}
+dialog{max-height:90dvh;overflow-y:auto}
+</style><aside id="nav"></aside><main id="root"><section class="card"><h1>GharOS</h1><p>Opening your household…</p><a href="GharOS.html">Open the offline app</a></section></main><dialog id="modal"></dialog><script>/**
  * @license lucide v1.96.0 - ISC
  *
  * This source code is licensed under the ISC license.
@@ -193,7 +208,7 @@ function budgetCard(values,colors,sum){
   const jars=['Daily needs','Travel','Bills','Emergency'].map((label,i)=>{
     const deficit=i===0&&free<0
     const value=deficit?free:values[i]
-    const level=100*Math.abs(value)/sum
+    const level=Math.min(100,100*Math.abs(value)/sum)
     return `<div class="allocation ${deficit?'deficit':''}" style="--ink:${deficit?'#d74438':colors[i]}">
       <div class="glass" aria-hidden="true"><div class="liquid" style="height:${level}%"><div class="wave"></div></div></div>
       <small>${deficit?'Shortfall':label}</small><b>${counter('jar'+i,value)}</b></div>`
@@ -277,7 +292,7 @@ function animatePage(){
   },root)
 }
 function potScene(meal){
-  const emoji={paneer:'🧀',bread:'🍞',tomato:'🍅',rice:'🍚',milk:'🥛',atta:'🌾'}
+  const emoji={paneer:'🧀',bread:'🍞',tomato:'🍅',rice:'🍚',milk:'🥛',atta:'🌾',potato:'🥔',onion:'🧅',egg:'🥚',dal:'🫘'}
   return '<div class="cooking" aria-hidden="true">'+meal[1].map(k=>'<span>'+emoji[k]+'</span>').join('')+'<div class="pot"><i></i><i></i><i></i>'+icon('cooking-pot')+'</div></div>'
 }
 function animateMeal(){
@@ -295,7 +310,7 @@ reduceMotion.addEventListener('change',()=>{
   render()
 })
 </script><script>const houseSVG="<svg class=\"landscape\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 260\">\n<defs>\n<linearGradient id=\"a\" x2=\"0\" y2=\"1\"><stop stop-color=\"#ffca66\"/><stop offset=\"1\" stop-color=\"#ffe5a9\"/></linearGradient>\n<g id=\"p\"><path fill=\"#416e52\" d=\"M-6 0Q6-78 0-146Q12-87 4 0\"/>\n<path fill=\"#217058\" d=\"M0-142Q-46-159-68-99Q-39-130 0-142Q-30-127-24-83Q-10-122 0-142Q35-128 48-91Q56-142 0-142Q40-163 73-127Q54-174 0-142Q21-184 44-181Q12-194 0-142Q-10-186-53-177Q-21-167 0-142Q-62-180-81-137Q-45-156 0-142\"/></g>\n<g id=\"w\"><rect width=\"28\" height=\"42\" fill=\"#995034\"/><path fill=\"var(--window,#254e46)\" d=\"M3 3H25V39H3z\"/><path stroke=\"#ffdc92\" stroke-width=\"2\" d=\"M14 3V39M3 20H25\"/></g>\n<pattern id=\"t\" width=\"9\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"skewX(-29)\"><rect width=\"9\" height=\"8\" fill=\"#df7045\"/><path stroke=\"#b44b2e\" d=\"M0 0H9M1 0V8\"/></pattern>\n</defs>\n<g class=\"stars\"></g><g class=\"orbit\"><g class=\"sun\"><circle r=\"29\" fill=\"url(#a)\"/><circle class=\"rays\" r=\"36\" stroke=\"#ffce64\" stroke-width=\"8\" stroke-dasharray=\"3 11.14\" fill=\"none\"/></g><path class=\"moon\" fill=\"#fff5cb\" d=\"M9-23A25 25 0 1 0 25 12A24 24 0 0 1 9-23\"/></g>\n<g class=\"clouds\"><path fill=\"#fffdf1\" d=\"M72 97q6-12 21-9q12-30 37-7q17-4 22 9q18-1 20 7zM286 66q6-10 17-9q15-23 32-3q15-3 23 12z\"/></g><g class=\"flock\"></g>\n<g class=\"ground\">\n<path fill=\"#b6d7ad\" d=\"M0 260Q86 112 222 138T420 93V260\"/>\n<path fill=\"#80b48a\" d=\"M19 260Q64 143 192 166T420 121V260\"/>\n<g class=\"palm\"><use href=\"#p\" transform=\"translate(356 231) scale(1.1)\"/></g><g class=\"palm\"><use href=\"#p\" transform=\"translate(107 237) scale(.68)\"/></g>\n<path fill=\"#ffebbb\" d=\"M138 225V143L191 97H288L321 139V225\"/>\n<path fill=\"#e8ae72\" d=\"M191 97H288L321 139V225H243V143\"/>\n<path fill=\"#a85938\" d=\"M266 107V77H284V107Z\"/><rect x=\"263\" y=\"74\" width=\"24\" height=\"6\" rx=\"1\" fill=\"#803c2c\"/>\n<g class=\"smoke\" fill=\"none\" stroke=\"#fff\" stroke-linecap=\"round\" stroke-width=\"5\"><path d=\"M275 72c-15-13 14-15 2-26\"/><path d=\"M275 72c12-9-13-14 2-26\"/></g>\n<path fill=\"url(#t)\" d=\"M191 95H292L332 145H235Z\"/>\n<path fill=\"none\" stroke=\"#903e29\" stroke-width=\"7\" d=\"M126 146L191 94L240 145H332\"/>\n<use href=\"#w\" x=\"175\" y=\"132\"/><use href=\"#w\" x=\"267\" y=\"150\"/>\n<path fill=\"#fff1ca\" d=\"M121 181H337V235H121z\"/><path fill=\"#ebb377\" d=\"M232 181H337V235H232z\"/>\n<path fill=\"url(#t)\" d=\"M132 158H326L351 185H106Z\"/><path stroke=\"#883c29\" stroke-width=\"5\" d=\"M106 185H351\"/>\n<use href=\"#w\" x=\"142\" y=\"192\"/><use href=\"#w\" x=\"264\" y=\"192\"/>\n<path fill=\"#854028\" d=\"M190 235V192H222V235\"/><path stroke=\"#fff1cc\" stroke-width=\"7\" d=\"M235 186V235M321 186V235\"/>\n<path fill=\"#47875d\" d=\"M0 260Q48 209 73 221Q76 178 107 202Q126 183 148 222Q179 209 187 240H250Q253 207 285 218Q305 183 340 205Q378 145 420 188V260\"/>\n<path fill=\"#19664e\" d=\"M28 260Q73 223 95 238Q111 209 138 240L202 260M232 260Q274 219 324 237Q341 207 361 218Q384 187 420 203V260\"/>\n<path fill=\"#fbd794\" d=\"M184 232H228Q210 247 270 260H136Q211 246 184 232\"/>\n</g><text class=\"rooster\" x=\"143\" y=\"235\" font-size=\"38\">🐓</text><g class=\"weatherFX\"></g></svg>\r\n"</script><script>function morePages(){
-  show('More',btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings'))
+  show('More',btn('Shopping','go(6)','shopping-basket')+btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings'))
 }
 let recognition
 modal.addEventListener('close',()=>{recognition?.abort();recognition=null})
@@ -322,7 +337,7 @@ async function quickExpense(input){
   if(!match||!+match[2])return false
   const name=match[1].trim(),cost=+match[2]
   if(!name||/\b(?:kg|litre|gram|kilo|and)\b/i.test(name))return false
-  logItem(name,cost)
+  logItem(name,cost,'expense',$('category')?.value||'Groceries')
   page=0
   if(!await save('entry',{quick:true}))return true
   const record=s.log[0]
@@ -477,6 +492,18 @@ async function sarvamRequest(path,body){
   return data
 }
 async function speakReply(text){
+  if(!sarvamEnabled){
+    const local=voicePanel()
+    local.textContent=text
+    if(window.speechSynthesis){
+      const msg=new SpeechSynthesisUtterance(text)
+      msg.lang=lang+'-IN'
+      speechSynthesis.cancel()
+      speechSynthesis.speak(msg)
+    }
+    setTimeout(()=>local.remove(),8000)
+    return
+  }
   stopReply()
   const id=replyId
   const panel=voicePanel()
@@ -507,7 +534,7 @@ function expenseReply(){
 }
 function answerVoice(input){
   if(!/बजट|बचे|बाकी|बैलेंस|budget|balance|left|বাজেট|বাকি/i.test(input))return false
-  $('status').textContent='Saaras v4 · '+input
+  $('status').textContent=(sarvamEnabled?'Saaras v4 · ':'')+input
   speakReply(phrase('You have '+s.balance+' rupees left. Today you can spend '+daily+' rupees.',
    'आपके पास '+s.balance+' रुपये बचे हैं। आज का बजट '+daily+' रुपये है।',
    'আপনার কাছে '+s.balance+' টাকা আছে। আজকের বাজেট '+daily+' টাকা।'))
@@ -555,8 +582,8 @@ modal.addEventListener('close',()=>{
   if(modal.querySelector('.voicePanel')){modal.querySelector('.voicePanel').remove();if(!root.querySelector('.voicePanel'))stopReply()}
 })
 function setLanguage(value){if(sarvamEnabled)stopReply();lang=value;if(me)return changeAccount('profile',{avatar:me.avatar,name:me.name,lang});localStorage.lang=value;render()}
-</script><script>let accountData=null,me=null,saving=false
-const online=location.protocol!=='file:'
+</script><script>let visionEnabled=false,accountData=null,me=null,saving=false
+const online=location.protocol!=='file:'&&!location.pathname.endsWith('/GharOS.html')
 const owner=()=>me?.role==='Owner'
 const viewer=()=>me?.role==='Viewer'
 async function api(action,payload={}){
@@ -611,10 +638,11 @@ function adopt(data){
  s.members=data.people.map(x=>x.name)
 }
 async function enterAccount(data){
+ page=routeIndex()
  adopt(data)
  lang=me.lang
  document.body.classList.remove('gate')
- sarvamEnabled=await fetch('/voice/config').then(r=>r.json()).then(c=>c.enabled).catch(()=>false)
+ sarvamEnabled=await fetch('/voice/config').then(r=>r.json()).then(c=>{visionEnabled=!!c.vision;return c.enabled}).catch(()=>false)
  render()
 }
 async function boot(){
@@ -639,7 +667,7 @@ setInterval(refreshAccount,7000)
 window.addEventListener('focus',refreshAccount)
 async function signOut(){
  if(saving)return
- try{if(me)await api('logout');location.reload()}catch{alert('Could not sign out. Reconnect and try again.')}
+ try{if(me)await api('logout');location.replace('/')}catch{alert('Could not sign out. Reconnect and try again.')}
 }
 async function changeAccount(action,payload){
  try{
@@ -652,7 +680,7 @@ async function changeAccount(action,payload){
 async function saveAccount(kind,extra){
  const payload={version:accountData.version}
  if(kind==='budget')for(const k of ['balance','bills','travel','minimum','reserve','end'])payload[k]=s[k]
- if(kind==='entry')Object.assign(payload,{name:s.log[0].name,cost:s.log[0].cost,stock:s.stock})
+ if(kind==='entry')Object.assign(payload,{name:s.log[0].name,cost:s.log[0].cost,stock:s.stock,kind:s.log[0].kind,category:s.log[0].category})
  saving=true
  modal.close()
  root.inert=nav.inert=true
@@ -700,19 +728,182 @@ async function copyInvite(){
  $('inviteCode').select()
  try{await navigator.clipboard.writeText($('inviteCode').value);modal.querySelector('button:last-child').textContent='Copied'}catch{}
 }
+</script><script>/* Shared operations for the browser-only household and signed-in homes.
+   Signed-in requests always run again against the server's current state. */
+function householdOperation(state, actor, op, id) {
+  function requireValue(ok, message) {
+    if (!ok) throw Object.assign(new Error(message), {status:400})
+  }
+  const validText=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max
+  const validAmount=value=>Number.isSafeInteger(value)&&value>=0&&value<=1000000000
+  const list=state.shopping??=[]
+  if(op.action==='correct'){
+    const row=state.log.find(x=>x.id===op.item)
+    requireValue(row && !row.meal && !row.voided && (row.cost>0||row.kind==='expense'),'Choose an editable expense.')
+    requireValue(actor.role==='Owner'||row.byId===actor.id,'Only the author or owner can change this expense.')
+    requireValue(op.voided===true||validAmount(op.cost)&&validText(op.name,1500),'Enter a description and a nonnegative whole rupee amount.')
+    const next=op.voided?0:op.cost
+    state.balance+=row.cost-next
+    row.previous={name:row.name,cost:row.cost}
+    row.cost=next
+    row.quick=false
+    if(op.voided)row.voided=true
+    else row.name=op.name.trim()
+    row.changedBy=actor.name
+    return
+  }
+  if(op.action==='plan'){
+    requireValue(validText(op.name,100)&&validText(op.quantity,60)&&validAmount(op.cost),'Check the item, quantity and price.')
+    requireValue(list.length<200,'Finish some purchases before adding more items.')
+    requireValue(!list.some(x=>x.name.toLowerCase()===op.name.trim().toLowerCase()),'Already on the shopping list.')
+    list.push({id,name:op.name.trim(),q:op.quantity.trim(),cost:op.cost,by:actor.name})
+    return
+  }
+  const index=list.findIndex(x=>x.id===op.item)
+  requireValue(index>=0,'Item no longer on the list.')
+  const item=list[index]
+  if(op.action==='buy'){
+    requireValue(validAmount(op.cost)&&validText(op.category,40),'Check the amount paid.')
+    if(op.stock===true){
+      requireValue(state.stock.length<2000,'Pantry is full.')
+      state.stock.push({name:item.name,q:item.q,end:null})
+    }
+    state.balance-=op.cost
+    state.log.unshift({id,kind:'expense',name:item.name+' · '+item.q,category:op.category,by:actor.name,byId:actor.id,cost:op.cost,date:new Date().toLocaleDateString('en-IN'),at:Date.now()})
+  }else requireValue(op.action==='unplan','Unknown shopping action.')
+  list.splice(index,1)
+}
+if(typeof module!=='undefined')module.exports=householdOperation
+</script><script>const routes=['/','/inventory','/expenses','/plan','/rescue','/family','/shopping']
+const categories=['Groceries','Food','Travel','Bills','Health','Home','Other']
+const routeIndex=()=>Math.max(0,routes.indexOf(location.pathname))
+function navigate(n,historyEntry=true){
+ page=n
+ modal.close()
+ if(me&&historyEntry&&location.pathname!==routes[n])history.pushState(null,'',routes[n])
+ render()
+ scrollTo(0,0)
+}
+window.addEventListener('popstate',()=>{if(me)navigate(routeIndex(),false)})
+function categoryField(selected){
+ return '<label>Category<select id="category">'+categories.map(c=>'<option '+(c===selected?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'
+}
+function operate(op){
+ if(viewer())return
+ if(me){
+  const {action,...payload}=op
+  return saveAccount(action,payload)
+ }
+ try{
+  householdOperation(s,{name:user,role:'Owner'},op,crypto.randomUUID())
+  save()
+ }catch(e){alert(e.message)}
+}
+function shoppingView(){
+ const items=s.shopping||[]
+ const planned=items.reduce((sum,item)=>sum+item.cost,0)
+ const duplicates=item=>s.stock.find(x=>x.name.toLowerCase()===item.name.toLowerCase())
+ return `<section class="card block">
+ <div class="line"><h2>Shopping list</h2>${viewer()?'':btn('Plan item','planItem()','plus','primary')}</div>
+ <p>${items.length} planned · ${cash(planned)} estimated · ${cash(free-planned)} available after purchases</p>
+ ${items.map((x,i)=>`<div class="entry line flexible"><div><b>${esc(x.name)}</b><small>${esc(x.q)} · Added by ${esc(x.by)}</small>${duplicates(x)?'<small class="stockWarning">Already in pantry · '+esc(duplicates(x).q)+'</small>':''}</div>
+ <div class="row"><b>${cash(x.cost)}</b>${viewer()?'':btn('Bought','buyItem('+i+')','check','link')+btn('Remove','unplan('+i+')','','remove')}</div></div>`).join('')||'<p>Add items here before your next grocery run. Planned costs do not change your balance.</p>'}
+ </section>`
+}
+function planItem(){
+ show('Plan a purchase','<form id="planForm">'+field('Item','plannedName','','text')+field('Quantity','plannedQty','1 pack','text')+field('Estimated cost (₹)','plannedPrice',0)+'<p id="duplicate" role="status"></p><button class="primary">Add to list</button></form>')
+ $('plannedName').oninput=e=>{
+  const key=e.target.value.trim().toLowerCase()
+  const match=s.stock.find(x=>x.name.toLowerCase()===key)
+  $('duplicate').textContent=match?'Already in pantry · '+match.q:''
+ }
+ $('planForm').onsubmit=e=>{
+  e.preventDefault()
+  const name=$('plannedName').value.trim()
+  if(s.shopping?.some(x=>x.name.toLowerCase()===name.toLowerCase()))return $('duplicate').textContent='Already on the shopping list.'
+  operate({action:'plan',name,quantity:$('plannedQty').value,cost:Number($('plannedPrice').value)})
+ }
+}
+function unplan(i){
+ if(confirm('Remove this planned purchase?'))operate({action:'unplan',item:s.shopping[i].id})
+}
+function buyItem(i){
+ const item=s.shopping[i]
+ show('Record purchase','<form id="buyForm"><p>'+esc(item.name)+' · '+esc(item.q)+'</p>'+field('Paid (₹)','paid',item.cost)+categoryField('Groceries')+'<label class="sample"><input type="checkbox" id="restock" checked>Add to pantry</label><button class="primary">Save purchase</button></form>')
+ $('buyForm').onsubmit=e=>{
+  e.preventDefault()
+  operate({action:'buy',item:item.id,cost:Number($('paid').value),category:$('category').value,stock:$('restock').checked})
+ }
+}
+function ledgerView(){
+ return '<section class="card block"><div class="line flexible"><h2>Expense history</h2>'+btn('Export CSV','exportLedger()','download','link')+'</div><div class="filters"><input type="search" placeholder="Search purchases or members" aria-label="Search expenses" id="searchLog" oninput="filterLog()"><select id="filterCategory" aria-label="Filter category" onchange="filterLog()"><option value="">All categories</option>'+categories.map(c=>'<option>'+c+'</option>').join('')+'</select></div><div id="results"></div></section>'
+}
+function expenses(){
+ const search=$('searchLog').value.trim().toLowerCase(),category=$('filterCategory').value
+ return s.log.filter(x=>x.kind!=='inventory'&&(x.kind||x.cost>0||x.voided)&&(!category||(x.category||'Other')===category)&&(x.name+' '+x.by).toLowerCase().includes(search))
+}
+function filterLog(){
+ const rows=expenses()
+ const totals=new Map()
+ for(const x of rows)if(!x.voided)totals.set(x.category||'Other',(totals.get(x.category||'Other')||0)+x.cost)
+ const total=rows.reduce((n,x)=>n+x.cost,0)
+ $('results').innerHTML='<div class="foot"><b>'+cash(total)+' spent</b><p>'+[...totals].map(([name,value])=>esc(name)+' '+cash(value)).join(' · ')+'</p></div>'+ (rows.map(x=>{
+ const editable=!viewer()&&!x.meal&&(!me||owner()||x.byId===me.id)&&!x.voided
+ return '<div class="line entry flexible"><div><b>'+esc(x.name)+'</b><small>'+esc(x.by)+' · '+esc(x.date)+' · '+esc(x.category||'Other')+'</small>'+(x.changedBy?'<small>'+ (x.voided?'Voided':'Updated')+' by '+esc(x.changedBy)+' · was '+cash(x.previous.cost)+'</small>':'')+'</div><div class="row"><b>'+cash(x.cost)+'</b>'+(editable?btn('Edit','correctEntry('+s.log.indexOf(x)+')','','link'):'')+'</div></div>'
+ }).join('')||'<p>No matching expenses.</p>')
+}
+function correctEntry(index){
+ const x=s.log[index]
+ x.id??=crypto.randomUUID()
+ show('Correct expense','<form id="correction">'+field('Description','newName',x.name,'text')+field('Correct amount (₹)','newCost',x.cost)+'<p>The difference adjusts the current balance. Pantry quantities stay unchanged.</p><button class="primary">Save changes</button></form>'+btn('Void expense','voidEntry('+index+')','','remove'))
+ $('correction').onsubmit=e=>{
+  e.preventDefault()
+  operate({action:'correct',item:x.id,name:$('newName').value,cost:Number($('newCost').value)})
+ }
+}
+function voidEntry(index){
+ if(confirm('Restore the amount to your balance and mark this entry void?'))operate({action:'correct',item:s.log[index].id,voided:true})
+}
+function exportLedger(){
+ const cell=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
+ const lines=expenses().map(x=>[x.date,x.name,x.by,x.category||'Other',x.cost,x.voided?'Void':'Recorded'].map(cell).join(','))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\ufeffDate,Description,Member,Category,INR,Status\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ link.download='gharos-expenses.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function mealStock(m){
+ const rows=m[1].map(k=>s.stock.findIndex(x=>(!x.end||x.end>=today())&&ingredientMatch(k,x.name)))
+ return '<fieldset><legend>Remaining after cooking</legend><small>Enter 0 if you used the whole batch.</small>'+rows.map(i=>field(esc(s.stock[i].name),'left'+i,s.stock[i].q,'text')).join('')+'</fieldset>'
+}
+function updateMealStock(){
+ s.stock=s.stock.filter((x,i)=>{
+  const field=$('left'+i)
+  if(!field)return true
+  x.q=field.value.trim()
+  return x.q!==''&&!/^0(?:\.0+)?\s*(?:kg|g|ml|l|slices|pcs)?$/i.test(x.q)
+ })
+}
+const ingredientNames={tomato:'tomatoes|tamatar|टमाटर|টমেটো',rice:'chawal|चावल|চাল',milk:'doodh|दूध|দুধ',paneer:'पनीर|পনির',bread:'ब्रेड|পাউরুটি',atta:'wheat flour|आटा|আটা',egg:'anda|अंडा|ডিম',onion:'pyaaz|प्याज|পেঁয়াজ',potato:'aloo|आलू|আলু',dal:'lentils|दाल|ডাল'}
+function ingredientMatch(k,name){
+ return [k,...(ingredientNames[k]||'').split('|')].some(v=>v&&name.toLowerCase().includes(v))
+}
 </script><script>const $=id=>document.getElementById(id), icon=i=>'<i data-lucide="'+i+'"></i>', esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const cash=n=>'₹'+n.toLocaleString('en-IN'), today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
 const initial=()=>({members:['Ananya','Rahul','Meera','Arjun'],balance:2500,end:today()+12,bills:300,travel:500,reserve:300,minimum:100,stock:[['Paneer','200 g',1],['Tomatoes','500 g',2],['Bread','6 slices',2],['Milk','500 ml',3],['Rice','3 kg',60],['Atta','2 kg',40]].map(([name,q,d])=>({name,q,end:today()+d})),log:[],saved:0,rescued:0})
 let s=JSON.parse(localStorage.ghar||'null')||initial(),user=sessionStorage.person||s.members[0],lang=localStorage.lang||'en',page=0,days,free,daily,soon,brief,playing=false
-const links=['Overview','Inventory','Expenses','Survival Mode','Fridge Rescue','Family'],icons=['layout-dashboard','package','wallet','shield-check','cooking-pot','users']
+const links=['Overview','Inventory','Expenses','Survival Mode','Fridge Rescue','Family','Shopping'],icons=['layout-dashboard','package','wallet','shield-check','cooking-pot','users','shopping-basket']
 function btn(label,fn,i='',c=''){return `<button class="${c}" onclick="${fn}">${i?icon(i):''}${label}</button>`}
 function save(kind='entry',extra={}){if(me)return saveAccount(kind,extra);localStorage.ghar=JSON.stringify(s);modal.close();render();return true}
-function go(n){page=n;modal.close();render();scrollTo(0,0)}
+function go(n){navigate(n)}
 function show(title,body){modal.innerHTML='<div class="line"><h2>'+title+'</h2>'+btn('','modal.close()','x')+'</div>'+body;modal.showModal();lucide.createIcons()}
 const field=(label,id,v='',type='number',min=0)=>`<label>${label}<input required type="${type}" min="${min}" id="${id}" value="${esc(v)}"></label>`
 const line=(a,b)=>'<div class="line"><div>'+a+'</div>'+b+'</div>'
 const badge=(i,bg,fg)=>`<span class="badge" style="background:${bg};color:${fg}">${icon(i)}</span>`
 function render(){
+if(me&&location.pathname!==routes[page])history.replaceState(null,'',routes[page])
+document.title=links[page]+' · GharOS'
 days=Math.max(0,s.end-today());free=s.balance-s.bills-s.travel-s.reserve;daily=days?Math.floor(Math.max(0,free)/days):0
 s.stock.sort((a,b)=>(a.end||Infinity)-(b.end||Infinity))
 soon=s.stock.filter(x=>x.end&&x.end>=today()&&x.end<=today()+2)
@@ -724,7 +915,7 @@ root.innerHTML=`<header><div><h1>${page?links[page]:('Good '+(new Date().getHour
 const warning=!days?'Budget period ended. Set a new budget.':gap>0?cash(gap)+' short of your essentials target.':''
 const actions='<div class="actions">'+[['mic','Voice entry','entry(1)','#e1f3e8','#117553'],['scan-line','Scan receipt','entry(2)','#fff0d8','#ca7619'],['refrigerator','Fridge rescue','go(4)','#eee8ff','#8050ca'],['plus','Add expense','entry(0)','#e3efff','#3474bd']].map(([i,l,f,b,c])=>btn(badge(i,b,c)+l,f)).join('')+'</div>'
 const stock=(all=false)=>(all?s.stock:soon).map(x=>{
-const d=x.end-today(),emoji=({paneer:'🧀',tomatoes:'🍅',bread:'🍞',milk:'🥛',rice:'🍚',atta:'🌾'})[x.name.toLowerCase()]||'🥫'
+const d=x.end?x.end-today():Infinity,emoji=({paneer:'🧀',tomatoes:'🍅',bread:'🍞',milk:'🥛',rice:'🍚',atta:'🌾'})[x.name.toLowerCase()]||'🥫'
 return `<button class="line entry ${x.end&&d<=2?(d<=1?"urgent":"soon"):""}" style="width:100%;text-align:left" onclick="edit(${s.stock.indexOf(x)})"><div class="row"><span class="badge" style="background:#faf5e9">${emoji}</span><div>${esc(x.name)}<small>${esc(x.q)}</small></div></div><span class="pill" style="${d<=1?'background:#ffe6df;color:#b3432a':d>2?'background:#e4f4ea;color:#28674c':''}">${!x.end?'No date':d<0?'Past date':d===0?'Today':d===1?'Tomorrow':d+' days left'}</span></button>`
 }).join('')||'<p>No items here yet.</p>'
 const colors=['#218567','#f2b857','#8b82d6','#ef8966'],values=[Math.max(free,0),s.travel,s.bills,s.reserve],sum=values.reduce((a,b)=>a+b,0)||1
@@ -733,15 +924,19 @@ const log=s.log.map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b><small>
 const card=(t,b)=>'<section class="card" style="margin-top:20px"><h2>'+t+'</h2>'+b+'</section>'
 let body=''
 if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><h2>Quick actions</h2>${actions}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
-if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus')+stock(true))
-if(page===2)body=actions+card('Household ledger',log)
+if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus')+stock(true))+shoppingView()
+if(page===2)body=actions+ledgerView()
+if(page===6)body=shoppingView()
 if(page===3)body=card('PocketPilot · '+days+' days',btn('Adjust budget','settings()','sliders-horizontal')+'<p>'+ (warning||'Your daily essentials target is covered.')+'</p><p>After bills, travel and emergency funds, '+cash(free)+' remains for '+s.members.length+' people. Daily household target is '+cash(s.minimum)+'.</p>')+card('Daily plan',Array.from({length:days},(_,i)=>'<div class="entry">'+line('<b>Day '+(i+1)+'</b><p>'+esc(planMeal(i))+'</p>',cash(daily+(i>=days-free%days?1:0)))+'</div>').join(''))
-if(page===4)body=card('Cook from your pantry',btn('Scan fridge','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
+if(page===4)body=card('Cook from your pantry',btn(visionEnabled?'Scan fridge':'Add from photo','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+(meals().length?'':'<p class="foot">No complete recipes yet. Try bread with paneer or tomatoes, or rice with dal.</p>')+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
 if(page===5)body=me?familyView(log):card('Family profiles','<p>Shared on this browser only. Select who is using GharOS.</p>'+s.members.map((m,i)=>btn(esc(m),'switchUser('+i+')',m===user?'check':'user')).join('')+'<form onsubmit="addMember(event)">'+field('New member','member','','text')+'<button>Add member</button></form>')+card('Shared activity',log)
+if(!page&&s.shopping?.length)body+=shoppingView()
 if(online)nav.innerHTML+=btn(me?'Sign out':'Sign in','signOut()',me?'log-out':'log-in')
 if(!online&&page===5)body='<p class="foot">For individual accounts, start the GharOS server and <a href="http://127.0.0.1:3150">sign in locally</a>.</p>'+body
+if(!online&&!page)body='<div class="line foot">Offline household · Saved in this browser<a href="http://127.0.0.1:3150/">Open server app</a></div>'+body
 if(online&&!me)body='<div class="line foot">Local demo · Browser only'+btn('Sign in','signOut()','','link')+'</div>'+body
 root.innerHTML+=body;
+if(page===2)filterLog()
 if(viewer())for(const b of root.querySelectorAll('button'))if(/^(entry|edit|rescue)\(/.test(b.getAttribute('onclick')||'')){b.disabled=true;b.title='Read-only access'}
 lucide.createIcons();refreshSky();animatePage()
 }
@@ -753,51 +948,63 @@ $('period').max=365
 function resetDemo(){if(confirm('Replace all local household data with the sample family?')){s=initial();user=sessionStorage.person=s.members[0];save()}}
 function applyBudget(e){e.preventDefault();s.balance=+$('money').value;s.end=today()+Number($('period').value);for(let k of ['bills','travel','reserve','minimum'])s[k]=+$(k).value;save('budget')}
 function alertsView(){show('Household alerts','<p>'+esc(s.stock.filter(x=>x.end&&x.end<=today()+2).map(x=>x.name+(x.end<today()?' (past date)':'')).join(', ')||'No expiry alerts')+'</p>'+btn('Check inventory','go(1)'))}
-function logItem(name,cost=0){s.log.unshift({name,cost,by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
+function logItem(name,cost=0,kind='expense',category='Groceries'){s.log.unshift({id:crypto.randomUUID(),name,cost,kind,category,meal:kind==='meal',by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
 function switchUser(i){user=sessionStorage.person=s.members[i];render()}
 function addMember(e){e.preventDefault();let m=$('member').value.trim();if(m&&!s.members.includes(m)){s.members.push(m);save()}}
 function edit(i){
 let x=s.stock[i]||{}
 show('Pantry item','<form id="itemForm">'+field('Name','item',x.name,'text')+field('Quantity with units','qty',x.q,'text')+field('Days until expiry (optional)','expiry',x.end?x.end-today():'')+'<button class="primary">Save item</button></form>'+(i>=0?btn('Remove from pantry','removeItem('+i+')'):''))
 $('expiry').required=false
-$('itemForm').onsubmit=e=>{e.preventDefault();let obj={name:$('item').value.trim(),q:$('qty').value,end:$('expiry').value?today()+Number($('expiry').value):null};if(!obj.name)return;s.stock.splice(i<0?s.stock.length:i,i<0?0:1,obj);logItem('Updated '+obj.name);save()}
+$('itemForm').onsubmit=e=>{e.preventDefault();let obj={name:$('item').value.trim(),q:$('qty').value,end:$('expiry').value?today()+Number($('expiry').value):null};if(!obj.name)return;s.stock.splice(i<0?s.stock.length:i,i<0?0:1,obj);logItem('Updated '+obj.name,0,'inventory');save()}
 }
-function removeItem(i){logItem('Removed '+s.stock.splice(i,1)[0].name);save()}
+function removeItem(i){logItem('Removed '+s.stock.splice(i,1)[0].name,0,'inventory');save()}
 function entry(mode){
-show(['Add expense','Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly. You can undo it. Multi-item entries open for review.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>Choose a photo to send for recognition<input id="photo" type="file" accept="image/*" capture="environment" onchange="readPhoto(this,'+mode+')"></label>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount',''))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
+if(viewer())return
+const upload=!me?'Use a photo as a reference · Sign in on localhost for receipt scanning':mode===2?'Read an English receipt locally':visionEnabled?'Send a fridge photo to OpenAI for recognition':'Use a fridge photo as a reference · Enter visible ingredients below'
+
+show(['Add expense','Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly. You can undo it. Multi-item entries open for review.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>'+upload+'<input id="photo" type="file" accept="image/*" onchange="readPhoto(this,'+mode+')"></label><img id="reference" alt="Selected photo" hidden>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount','')+categoryField('Groceries'))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
 $('purchase').onsubmit=async e=>{
 e.preventDefault()
 let added=$('items').value.split('\n').map(row=>row.split(',').map(v=>v.trim())).filter(a=>a[0]).map(([name,q])=>({name,q:q||'Check quantity'}))
+if($('photo')?.disabled)return
 if(mode===3&&!added.length)return $('status').textContent='Add at least one item.'
 let dup=added.filter(a=>s.stock.some(b=>b.name.toLowerCase()===a.name.toLowerCase()))
 if(dup.length&&!confirm('Already in stock: '+dup.map(a=>a.name).join(', ')+'. Save as another batch?'))return
-s.stock.push(...added);logItem($('description').value+(added.length?' · '+added.map(a=>a.name).join(', '):''),Number($('amount')?.value||0));if(await save()&&mode===1&&sarvamEnabled)expenseReply()
+s.stock.push(...added);logItem($('description').value+(added.length?' · '+added.map(a=>a.name).join(', '):''),Number($('amount')?.value||0),mode===3?'inventory':'expense',$('category')?.value||'Other');if(await save()&&mode===1&&sarvamEnabled)expenseReply()
 }
 }
 async function readPhoto(el,mode){
-try{const img=await createImageBitmap(el.files[0]),c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);parseInput(c.toDataURL('image/jpeg',.85),mode===3)}catch{$('status').textContent='Choose a readable image.'}}
+try{const img=await createImageBitmap(el.files[0]),c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
+if(!el.isConnected||!modal.open)return
+const photo=c.toDataURL('image/jpeg',.92)
+$('reference').src=photo
+$('reference').hidden=false
+if(!me||mode===3&&!visionEnabled){$('status').textContent='Review the photo and enter each item below.';return}
+el.disabled=true
+try{await parseInput(photo,mode===3)}finally{el.disabled=false}}catch{$('status').textContent='Choose a readable image.'}}
 async function parseInput(image,fridge){
 const status=$('status'),input=$('speech')?.value
-if(input&&!image&&sarvamEnabled&&answerVoice(input))return
+if(!image&&!input?.trim())return status.textContent='Speak or type a purchase first.'
+if(input&&!image&&answerVoice(input))return
 if(input&&!image&&await quickExpense(input))return
 status.textContent='Reading…'
 try{
 let data=!me?{error:"Photo recognition requires the local server and an API key."}:await (await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,image,fridge})})).json()
-if(status!==status)return
+if(!modal.open||status!==$('status'))return
 if(data.error&&!image){
 let str=input.replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534)))
 let total=str.match(/(?:₹|rs\.?|inr)\s*(\d+)|(\d+)\s*(?:rupees|रुपये|টাকা)/i)
 let items=[]
 for(let [re,name] of [[/milk|doodh|दूध|দুধ/i,'Milk'],[/atta|आटा|आटे|আটা/i,'Atta'],[/rice|चावल|চাল/i,'Rice'],[/bread|ब्रेड|পাউরুটি/i,'Bread']]){
-if(re.test(str))items.push({name,quantity:str.match(new RegExp(re.source+'\\s*(\\d+\\s*(?:kg|l|g)\\b)','i'))?.[1]||'Check quantity'})
+if(re.test(str))items.push({name,quantity:str.match(new RegExp('(?:'+re.source+')'+'\\s*(\\d+\\s*(?:kg|l|g)\\b)','i'))?.[1]||'Check quantity'})
 }
 data={items,total:total?.[1]||total?.[2]||0,local:true}
 }
 if(data.error)return status.textContent=data.error
 $('items').value=data.items.map(a=>a.name+', '+(a.quantity||'Check quantity')).join('\n')
-if($('amount'))$('amount').value=data.total||''
+if($('amount'))$('amount').value=data.total?Math.round(data.total):''
 if(sarvamEnabled&&input&&!image)speakReply(phrase('Please check the amount and confirm.', 'कृपया रकम जाँच कर पुष्टि करें।','দয়া করে টাকার অঙ্ক দেখে নিশ্চিত করুন।'))
-status.textContent=(data.local?'Basic local parser. ':'')+'Check all quantities and the amount.'
+status.textContent=(data.ocr?'Local receipt scan · Verify the total and remove incorrect lines. ':data.local?'Basic local parser. ':'')+'Check all quantities and the amount.'
 }catch{status.textContent='Could not parse. Enter details manually.'}
 }
 function playBrief(){
@@ -808,14 +1015,21 @@ let msg=new SpeechSynthesisUtterance(brief);msg.lang=lang+'-IN';playing=true;syn
 msg.onend=()=>{playing=false;syncVoice()};msg.onerror=e=>{msg.onend();if(e.error!=='interrupted'&&e.error!=='canceled')alert('Voice unavailable. Check your installed speech languages.')};speechSynthesis.speak(msg)
 }
 const recipes=[['Paneer toast',['paneer','bread'],'Crumble paneer onto bread, season and toast until hot.'],['Tomato rice',['tomato','rice'],'Sauté chopped tomatoes with spices and fold into freshly cooked rice.'],['Paneer rolls',['atta','paneer'],'Make rotis from atta, pan-fry seasoned paneer and roll inside.'],['Milk toast',['milk','bread'],'Toast bread and top with warmed milk.'],['Fresh rotis',['atta'],'Knead with water, roll thinly and cook on a hot tawa.'],['Steamed rice',['rice'],'Rinse rice and simmer in water until tender.']]
-function meals(offset=0){return recipes.filter(m=>m[1].every(k=>s.stock.some(x=>(!x.end||x.end>=today()+offset)&&x.name.toLowerCase().includes(k))))}
+recipes.push(
+ ['Egg bhurji',['egg','onion'],'Soften chopped onion, add beaten eggs and stir until fully set.'],
+ ['Aloo paratha',['potato','atta'],'Stuff atta dough with mashed boiled potato and cook on both sides.'],
+ ['Dal khichdi',['dal','rice'],'Rinse rice and dal. Cook together with water and turmeric until soft.'],
+ ['Tomato sandwich',['bread','tomato'],'Layer sliced tomatoes on bread, season and toast.'],
+ ['Onion pulao',['onion','rice'],'Brown onion, add washed rice and simmer with water until tender.']
+)
+function meals(offset=0){return recipes.filter(m=>m[1].every(k=>s.stock.some(x=>(!x.end||x.end>=today()+offset)&&ingredientMatch(k,x.name))))}
 function planMeal(i){const options=meals(i);return (options.length?options[i%options.length][0]+' · verify stock':'Restock essentials within cap')+' · '+cash(Math.floor(daily/s.members.length))+' per person (approx.)'}
 function rescue(i){
 let meal=meals()[i]
-show(meal[0],potScene(meal)+'<form id="cook">'+field('Order you would have placed (₹)','order',320)+field('Extra ingredients purchased (₹)','extra',0)+'<p id="estimate"></p><p>Excludes groceries already paid for. Confirm only after cooking. Extra cost will be logged. Update remaining quantities in Inventory.</p><button class="primary">Confirm meal and savings</button></form>')
+show(meal[0],potScene(meal)+'<form id="cook">'+field('Order you would have placed (₹)','order',320)+field('Extra ingredients purchased (₹)','extra',0) +mealStock(meal)+'<p id="estimate"></p><p>Excludes groceries already paid for. Confirm only after cooking. Extra cost will be logged.</p><button class="primary">Confirm meal and savings</button></form>')
 const estimate=()=>Math.max(0,$('order').value-$('extra').value)
 animateMeal();$('cook').oninput=()=>{$('estimate').textContent=cash(estimate())+' estimated avoided spending'};$('cook').oninput()
-$('cook').onsubmit=e=>{e.preventDefault();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value);page=1;save('entry',{meal:true,saving:estimate()})}
+$('cook').onsubmit=e=>{e.preventDefault();updateMealStock();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value,'meal','Food');page=1;save('entry',{meal:true,saving:estimate()})}
 }
 window.onstorage=e=>{if(!me&&e.key==='ghar'&&e.newValue&&!document.body.classList.contains('gate')){s=JSON.parse(e.newValue);modal.close();render()}}
 boot()

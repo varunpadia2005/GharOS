@@ -4,7 +4,7 @@ module.exports=async function voice(req,res){
   res.setHeader('Content-Type','application/json')
   res.setHeader('Cache-Control','no-store')
   function send(code,data){res.writeHead(code);res.end(JSON.stringify(data))}
-  if(req.url==='/voice/config')return send(200,{enabled:Boolean(key)})
+  if(req.url==='/voice/config')return send(200,{enabled:Boolean(key),vision:Boolean(process.env.OPENAI_API_KEY)})
   if(!key)return send(503,{error:'Set SARVAM_API_KEY in .env and restart GharOS.'})
   if(req.method!=='POST'||req.headers['x-gharos']!=='voice')return send(403,{error:'Invalid request'})
   const stt=req.url==='/voice/listen'
