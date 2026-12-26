@@ -3,9 +3,9 @@ const applyOperation=require('./household')
 const {DatabaseSync}=require('node:sqlite')
 const {randomBytes,createHash,scrypt,timingSafeEqual}=require('node:crypto')
 const derive=require('node:util').promisify(scrypt)
-const persistent=require.main===require.cache[require.resolve('./server')]
-if(persistent)require('node:fs').mkdirSync('.gharos',{recursive:true})
-const db=new DatabaseSync(persistent?'.gharos/accounts.sqlite':':memory:')
+const attempts=new Map()
+function openAccounts(file,calendarOffset=null){
+const db=new DatabaseSync(file)
 db.exec(`
 CREATE TABLE IF NOT EXISTS homes(id INTEGER PRIMARY KEY, name TEXT, version INTEGER DEFAULT 1, data TEXT);
 CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY AUTOINCREMENT, handle TEXT UNIQUE, name TEXT, lang TEXT, avatar TEXT, home INTEGER REFERENCES homes, role TEXT, salt TEXT, pass BLOB);
@@ -20,7 +20,7 @@ const key=(pass,salt)=>derive(pass,salt,64,{N:32768,r:8,p:3,maxmem:67108864})
 const check=(condition,status=400,message='Check your details and try again.')=>{if(!condition)throw Object.assign(Error(message),{status})}
 const str=(x,max=48)=>typeof x==='string'&&x.trim()&&x.length<=max
 const money=x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9
-const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+const day=()=>Math.floor((Date.now()+(calendarOffset??-new Date().getTimezoneOffset())*60000)/86400000)
 const cookie=req=>hash(req.headers.cookie?.match(/(?:^|; *)ghar_session=([\w-]+)/)?.[1]||'')
 function current(req){
  return one('SELECT p.* FROM sessions s JOIN people p ON s.person=p.id WHERE token=? AND expires>?',cookie(req),Date.now())
@@ -34,7 +34,7 @@ function session(req,res,id){
 function snapshot(person){
  const home=one('SELECT * FROM homes WHERE id=?',person.home)
  const people=db.prepare('SELECT id,name,role,lang,avatar FROM people WHERE home=? ORDER BY id').all(person.home)
- return {id:person.id,handle:person.handle,home:home.name,version:home.version,people,state:JSON.parse(home.data)}
+ return {calendarOffset,id:person.id,handle:person.handle,home:home.name,version:home.version,people,state:JSON.parse(home.data)}
 }
 function newHome(sample){
  const base={balance:0,end:day()+30,bills:0,travel:0,reserve:0,minimum:0,stock:[],log:[],rescued:0,saved:0}
@@ -73,11 +73,10 @@ function update(person,b){
   }
   data.balance-=b.cost
   const category=str(b.category,40)?b.category:'Other'
-  data.log.unshift({id:token(),category,kind:b.meal?'meal':b.kind==='inventory'?'inventory':'expense',meal:!!b.meal,saving:b.meal?b.saving:0,byId:person.id,by:person.name,name:b.name,cost:b.cost,date:new Date().toLocaleDateString('en-IN'),at:Date.now(),quick:b.quick===true&&!b.meal})
+  data.log.unshift({id:token(),category,kind:b.meal?'meal':b.kind==='inventory'?'inventory':'expense',meal:!!b.meal,saving:b.meal?b.saving:0,byId:person.id,by:person.name,name:b.name,cost:b.cost,date:new Date().toLocaleDateString('en-IN',calendarOffset===330?{timeZone:'Asia/Kolkata'}:{}),at:Date.now(),quick:b.quick===true&&!b.meal})
  }
  run('UPDATE homes SET data=?,version=version+1 WHERE id=?',JSON.stringify(data),person.home)
 }
-const attempts=new Map()
 async function account(req,res){
  res.setHeader('Content-Type','application/json')
  res.setHeader('Cache-Control','no-store')
@@ -165,4 +164,6 @@ async function account(req,res){
   send(snapshot(me))
  }catch(e){res.statusCode=e.status||400;send({error:e.status?e.message:'Unable to complete request. Check your details.'})}
 }
-module.exports={account,current}
+return {account,current,close:()=>db.close(),changes:()=>one('SELECT total_changes() AS count').count}
+}
+module.exports=openAccounts
