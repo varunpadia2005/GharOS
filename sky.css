@@ -1,0 +1,68 @@
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#e0f1e2 40%,var(--sky,#c3e8f3));isolation:isolate}
+.landscape{position:absolute;right:0;bottom:0;height:auto;width:min(46%,383px);z-index:-1;pointer-events:none}
+.hero[data-phase=dawn]{--sky:#ffcb9d}
+.hero[data-phase=dusk]{--sky:#eea57e;--window:#ffea77}
+.hero[data-phase=night]{background:linear-gradient(115deg,#154743,#20355a 80%,#142344);color:#fff;--window:#ffda68}
+.hero[data-dark=true]{--window:#ffda68}
+[data-dark=true] .sun,[data-dark=true] .flock,[data-dark=false] .moon,[data-dark=false] .stars{display:none}
+[data-phase=night] :is(p,.tag){color:#e0f7ed}
+[data-phase=night] .primary{background:#b4f0da;color:#123b34}
+[data-phase=night] .clouds{opacity:.2}
+[data-phase=night] .ground{filter:brightness(.82) saturate(.92)}
+[data-dark=true] use[href="#w"],[data-phase=dusk] use[href="#w"]{filter:drop-shadow(0 0 5px #ffcb55)}
+[data-weather]:not([data-weather=clear]) .clouds path{fill:#98a9b7}
+[data-weather]:not([data-weather=clear]) .sun{opacity:.4}
+.hero:is([data-weather=rain],[data-weather=storm],[data-weather=fog],[data-weather=snow]){--sky:#a6b7c5}
+.weather{position:absolute;top:15px;right:16px;display:grid;justify-items:end}
+.weather button{border-radius:40px;background:#ffffffe8;color:#214539;font-size:12px;padding:8px 12px;box-shadow:0 2px 8px #182c3f12}
+.weather a{font-size:11px;color:inherit;margin:3px 8px}
+.plant{display:flex;align-items:center;gap:14px;margin-top:14px;background:#f4faf1;border-radius:16px;padding:12px}
+.plant svg{width:106px;height:112px}
+.notice{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:6px 15px;background:#123b34;color:white;border-radius:14px;z-index:5;width:max-content;max-width:95%;overflow-wrap:anywhere}
+.notice button{color:#9af2bf;background:#ffffff12}
+.more{display:none}
+@media(max-width:940px){
+aside{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid #dee6de;padding:6px 0 calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 22px #213e3510}
+aside .brand,aside button:nth-child(n+6):not(.more){display:none}
+aside button,aside .more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;padding:8px 0;white-space:normal;line-height:13px;text-align:center}
+main{padding-bottom:110px}
+}
+@media(max-width:690px){
+.hero{padding:19px 16px 0;display:flex;flex-direction:column;align-items:flex-start}
+.hero .primary{margin:14px 0 0}
+.hero p{padding:0}
+.landscape{order:5;position:relative;align-self:flex-end;width:90%;margin:-18px -16px 0 0}
+.weather{top:auto;bottom:12px;left:10px;right:auto;justify-items:start}
+.weather button{font-size:11px;padding:7px 9px}
+.weather a{background:#ffffffdd;color:#183a30;padding:2px 4px;border-radius:4px}
+.plant svg{width:75px}
+}
+@media(prefers-reduced-motion:no-preference){
+.bird{animation:fly var(--speed) linear var(--delay) infinite}
+.bird path{animation:flap .46s ease-in-out infinite alternate}
+.rays{animation:swirl 32s linear infinite}
+.stars circle{animation:twinkle 2.3s ease infinite alternate}
+.smoke path{animation:curl 4s ease-out infinite}
+.smoke path+path{animation-delay:-2s}
+.palm{transform-origin:50% 100%;transform-box:fill-box;animation:sway 4s ease-in-out infinite alternate}
+.palm+.palm{animation-delay:-3s}
+.weatherFX path{animation:rain 1.55s linear infinite}
+.weatherFX circle{animation:snow 7s linear infinite}
+.weatherFX ellipse{animation:mist 7s ease-in-out infinite alternate}
+.leaf{animation:grow .9s ease-out}
+.rooster{animation:sway 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+}
+@keyframes fly{from{transform:translateX(-14px)}to{transform:translateX(435px)}}
+@keyframes flap{to{transform:scaleY(-.75)}}
+@keyframes twinkle{to{opacity:.18}}
+@keyframes curl{0%{opacity:0}30%{opacity:.66;transform:translate(6px,-10px)}70%{transform:translate(-5px,-29px)}100%{opacity:0;transform:translate(12px,-48px)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes rain{from{transform:translate(75px,-280px)}to{transform:translate(-75px,280px)}}
+@keyframes snow{from{transform:translate(-16px,-268px)}50%{transform:translate(20px,0)}to{transform:translate(-10px,268px)}}
+@keyframes mist{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes grow{from{transform:scale(0)}}
+.hero .orbButton{padding:0;margin:0;border-radius:50%}
+.provider{font-size:10px;letter-spacing:.4px;padding:5px 8px;border:1px solid currentColor;border-radius:24px;text-transform:none}
+.voicePanel{background:#e4f4e9;color:#15523f;border-radius:12px;padding:12px;margin:12px 0}
+.voicePanel audio{display:block;max-width:100%}
+@media(max-width:410px){.hero .tag{gap:7px;font-size:10px;letter-spacing:.6px}}

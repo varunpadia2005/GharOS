@@ -1,0 +1,45 @@
+const base='https://api.sarvam.ai/'
+module.exports=async function voice(req,res){
+  const key=process.env.SARVAM_API_KEY?.trim()
+  res.setHeader('Content-Type','application/json')
+  res.setHeader('Cache-Control','no-store')
+  function send(code,data){res.writeHead(code);res.end(JSON.stringify(data))}
+  if(req.url==='/voice/config')return send(200,{enabled:Boolean(key)})
+  if(!key)return send(503,{error:'Set SARVAM_API_KEY in .env and restart GharOS.'})
+  if(req.method!=='POST'||req.headers['x-gharos']!=='voice')return send(403,{error:'Invalid request'})
+  const stt=req.url==='/voice/listen'
+  const language_code=req.headers['x-language']
+  if(!['en-IN','hi-IN','bn-IN'].includes(language_code))return send(400,{error:'Select a supported language.'})
+  const chunks=[]
+  let length=0
+  for await(const chunk of req){
+    length+=chunk.length
+    if(length>(stt?4000000:8000))return send(413,{error:'Try a shorter entry.'})
+    chunks.push(chunk)
+  }
+  const raw=Buffer.concat(chunks)
+  const headers={'api-subscription-key':key}
+  let body
+  if(stt){
+    const type=req.headers['content-type']?.split(';')[0]
+    if(!raw.length||!['audio/webm','audio/mp4','audio/ogg','audio/wav'].includes(type))return send(400,{error:'No supported audio received.'})
+    body=new FormData()
+    body.append('file',new Blob([raw],{type}),'speech.'+type.split('/')[1])
+    body.append('model','saaras:v4')
+    body.append('mode','transcribe')
+    body.append('language_code',language_code)
+  }else{
+    const text=raw.toString().trim()
+    if(!text||text.length>1800)return send(400,{error:'Try a shorter reply.'})
+    headers['Content-Type']='application/json'
+    body=JSON.stringify({text,language_code,model:'bulbul:v3',speaker:'shubh',output_audio_codec:'wav'})
+  }
+  try{
+    const r=await fetch(base+(stt?'speech-to-text':'text-to-speech'),{method:'POST',headers,body,signal:AbortSignal.timeout(25000)})
+    if(!r.ok)return send(502,{error:'Sarvam '+r.status+' · '+([401,403].includes(r.status)?'Check API key and model access.':r.status===429?'Check quota or retry later.':'Please retry.')})
+    const data=await r.json()
+    if(stt&&data.transcript?.trim())return send(200,{transcript:data.transcript.trim()})
+    if(!stt&&data.audios?.[0])return send(200,{audio:data.audios[0]})
+    send(422,{error:stt?'No speech detected. Try again.':'Bulbul returned no audio.'})
+  }catch{send(502,{error:'Cannot reach Sarvam. Check the connection and retry.'})}
+}
