@@ -14,6 +14,7 @@
   "type": "commonjs",
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
+    "@vercel/blob": "^3.0.1",
     "gsap": "^3.15.1",
     "lucide": "^1.96.0",
     "tesseract.js": "^7.0.0"

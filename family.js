@@ -26,7 +26,7 @@ function authScreen(mode='login'){
  ${login?'':languages('en')}
  ${mode==='create'?'<label class="sample"><input name="sample" type="checkbox"> Start with the ₹2,500 example budget and pantry</label>':''}
  <p role="alert" id="authError"></p><button class="primary">${login?'Sign in':title}${icon('arrow-right')}</button>
- </form>${btn('Explore local demo','startDemo()','play','link')}<small>Accounts are stored on this GharOS server.</small></section>`
+ </form>${btn('Explore local demo','startDemo()','play','link')}<small>Use a unique password. For demos, use sample data.</small></section>`
  lucide.createIcons()
  $('access').onsubmit=async e=>{
   e.preventDefault()
@@ -79,7 +79,7 @@ async function refreshAccount(){
   }
  }catch{}
 }
-setInterval(refreshAccount,7000)
+setInterval(refreshAccount,location.hostname.endsWith('.vercel.app')?45000:7000)
 window.addEventListener('focus',refreshAccount)
 async function signOut(){
  if(saving)return
@@ -132,7 +132,7 @@ function passwordForm(){
  $('passwordForm').onsubmit=e=>{e.preventDefault();changeAccount('password',Object.fromEntries(new FormData(e.target)))}
 }
 function inviteForm(){
- show('Invite someone','<p>Share a single-use code privately. It expires in 24 hours. Choose Join home in another browser profile on this server.</p><label>Access<select id="accessRole"><option>Member</option><option>Viewer</option></select></label>'+btn('Create invite','createInvite()','key-round','primary')+btn('Revoke all unused invites',"changeAccount('revoke',{})",'','link'))
+ show('Invite someone','<p>Share a single-use code privately. It expires in 24 hours. Choose Join home on this site in another browser or device.</p><label>Access<select id="accessRole"><option>Member</option><option>Viewer</option></select></label>'+btn('Create invite','createInvite()','key-round','primary')+btn('Revoke all unused invites',"changeAccount('revoke',{})",'','link'))
 }
 async function createInvite(){
  try{

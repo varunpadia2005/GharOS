@@ -62,3 +62,11 @@ Enable weather asks for location only when selected. The browser sends rounded c
 Confirming a meal with positive savings adds a leaf once per calendar day. A missed day breaks the streak. Each 30 leaves starts another plant. Previous undated savings cannot be counted toward a streak.
 
 Tests use simulated microphone transcripts and weather responses. Run npm run build before npm test.
+
+## Public demo
+
+The deployed site is https://gharos-psi.vercel.app/. It is a separate installation with no imported local accounts. Use sample household data for this demo. Hosted receipts are processed by the server and are not saved as images. Browser speech may use a browser vendor service. Connected AI is optional and requires server-side project configuration.
+
+The Vercel build generates public/index.html from the browser app. vercel.json maps the account, photo and speech routes to api/gateway.js. The gateway uses a private Blob store connected through BLOB_READ_WRITE_TOKEN and a temporary SQLite snapshot per request. Writes use conditional version checks. On a conflict, refresh and retry. This is small-demo storage, not a multi-tenant database for heavy traffic. For larger deployments migrate to a managed transactional database. Local node server.js still uses the local SQLite database.
+
+This deployment was created from selected source files, without a Git auto-deployment link. Do not upload a local database, .env or working directory archives.

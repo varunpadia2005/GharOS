@@ -1,0 +1,13 @@
+.env
+.env.*
+*.env
+.env.txt
+.gharos
+.video-tools
+*.sqlite*
+*.zip
+*.wav
+*.mp4
+*.png
+node_modules
+.git

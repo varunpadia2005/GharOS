@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id), icon=i=>'<i data-lucide="'+i+'"></i>', esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const cash=n=>'₹'+n.toLocaleString('en-IN'), today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+const cash=n=>'₹'+n.toLocaleString('en-IN'), today=()=>Math.floor((Date.now()+(accountData?.calendarOffset??-new Date().getTimezoneOffset())*60000)/86400000)
 const initial=()=>({members:['Ananya','Rahul','Meera','Arjun'],balance:2500,end:today()+12,bills:300,travel:500,reserve:300,minimum:100,stock:[['Paneer','200 g',1],['Tomatoes','500 g',2],['Bread','6 slices',2],['Milk','500 ml',3],['Rice','3 kg',60],['Atta','2 kg',40]].map(([name,q,d])=>({name,q,end:today()+d})),log:[],saved:0,rescued:0})
 let s=JSON.parse(localStorage.ghar||'null')||initial(),user=sessionStorage.person||s.members[0],lang=localStorage.lang||'en',page=0,days,free,daily,soon,brief,playing=false
 const links=['Overview','Inventory','Expenses','Survival Mode','Fridge Rescue','Family','Shopping'],icons=['layout-dashboard','package','wallet','shield-check','cooking-pot','users','shopping-basket']

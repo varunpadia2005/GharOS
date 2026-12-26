@@ -1,0 +1,12 @@
+{
+ "buildCommand":"node build.js && node cloud-build.js",
+ "outputDirectory":"public",
+ "functions":{"api/gateway.js":{"maxDuration":60,"includeFiles":"node_modules/{@tesseract.js-data/eng,tesseract.js,tesseract.js-core}/**/*"}},
+ "headers":[{"source":"/(.*)","headers":[{"key":"X-Frame-Options","value":"DENY"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"same-origin"}]}],
+ "rewrites":[
+  {"source":"/account","destination":"/api/gateway?op=account"},
+  {"source":"/parse","destination":"/api/gateway?op=parse"},
+  {"source":"/voice/:method","destination":"/api/gateway?op=voice/:method"},
+  {"source":"/(inventory|expenses|plan|rescue|family|shopping)","destination":"/index.html"}
+ ]
+}
