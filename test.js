@@ -28,7 +28,7 @@ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=390))
 await p.goto(require('url').pathToFileURL(require('path').resolve('GharOS.html')).href);await click('Survival Mode');assert.equal(await p.locator('.entry').count(),12);
 await click('Overview')
 assert.equal(await p.locator('.glass').count(),4)
-await p.waitForFunction(()=>document.querySelector('h1').textContent.includes('शुभ'),null,{timeout:10000})
+await p.waitForFunction(()=>/^(सुप्रभात|शुभ दोपहर|शुभ संध्या)/.test(document.querySelector('h1').textContent),null,{timeout:10000})
 await p.waitForFunction(()=>getComputedStyle(document.querySelector('h1 span')).clipPath.includes('0%') && !gsap.isTweening('h1 span'),null,{timeout:8000});await p.screenshot({path:'mobile.png'})
 await click('Inventory')
 await p.waitForSelector('.door',{state:'detached',timeout:7000})
