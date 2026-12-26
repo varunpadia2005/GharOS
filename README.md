@@ -1,4 +1,33 @@
-# GharOS household accounts
+# GharOS
+
+**[Open the live app](https://gharos-psi.vercel.app/)** · [Inventory](https://gharos-psi.vercel.app/inventory) · [Expenses](https://gharos-psi.vercel.app/expenses) · [Shopping](https://gharos-psi.vercel.app/shopping) · [Family](https://gharos-psi.vercel.app/family)
+
+GharOS helps a household decide how much it can spend today, what to buy and what to cook before groceries expire. It supports Hindi, Bengali and English voice input and spoken briefings.
+
+[![Live GharOS dashboard showing a ₹2,500 balance and ₹116 available today](docs/screenshots/dashboard.png)](https://gharos-psi.vercel.app/)
+
+## Try the Hindi voice demo
+
+1. [Create a home](https://gharos-psi.vercel.app/) and select the ₹2,500 sample budget and हिन्दी. Sign in to use connected features.
+2. Choose **Voice entry → Speak now**, say “सब्ज़ी चार सौ पचास रुपये”, then choose **Stop & send**.
+3. Ask “आज का बजट कितना है?” to hear the revised budget. With 12 days left and ₹1,100 reserved, the ₹450 purchase leaves ₹2,050 in total and ₹79 available today.
+
+## Screenshots from the live site
+
+Captured with sample household data and a synthesized Hindi microphone input. Click a screenshot for the full image. The page links open the live site and may ask you to sign in.
+
+| [Sign in or create a home](https://gharos-psi.vercel.app/) | [Hindi voice expense](https://gharos-psi.vercel.app/expenses) |
+| --- | --- |
+| [![Household sign-in screen](docs/screenshots/sign-in.png)](docs/screenshots/sign-in.png) | [![Bulbul speaking the updated balance of ₹2,050](docs/screenshots/voice-expense.png)](docs/screenshots/voice-expense.png) |
+| **[Survival Mode](https://gharos-psi.vercel.app/plan)** | **[Fridge Rescue](https://gharos-psi.vercel.app/rescue)** |
+| [![Daily spending plan for 12 days](docs/screenshots/budget.png)](docs/screenshots/budget.png) | [![Recipes using paneer, tomatoes and bread](docs/screenshots/rescue.png)](docs/screenshots/rescue.png) |
+
+<details>
+<summary>Mobile dashboard</summary>
+
+<a href="docs/screenshots/mobile.png"><img src="docs/screenshots/mobile.png" alt="Mobile dashboard with Hindi briefing and bottom navigation" width="320"></a>
+
+</details>
 
 ## Run the full app
 
@@ -69,4 +98,4 @@ The deployed site is https://gharos-psi.vercel.app/. It is a separate installati
 
 The Vercel build generates public/index.html from the browser app. vercel.json maps the account, photo and speech routes to api/gateway.js. The gateway uses a private Blob store connected through BLOB_READ_WRITE_TOKEN and a temporary SQLite snapshot per request. Writes use conditional version checks. On a conflict, refresh and retry. This is small-demo storage, not a multi-tenant database for heavy traffic. For larger deployments migrate to a managed transactional database. Local node server.js still uses the local SQLite database.
 
-This deployment was created from selected source files, without a Git auto-deployment link. Do not upload a local database, .env or working directory archives.
+Vercel is connected to this GitHub repository. Pushes to `main` trigger production builds for [gharos-psi.vercel.app](https://gharos-psi.vercel.app/). Do not upload a local database, .env or working directory archives.
