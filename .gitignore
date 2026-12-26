@@ -1,2 +1,19 @@
 node_modules/
 .env
+# Local accounts, household records and recording scratch files
+.gharos/
+.video-tools/
+.env.*
+*.env
+.env.txt
+*.sqlite
+*.sqlite-*
+
+# Generated exports and local recording artifacts
+/*.zip
+/*.wav
+/*.mp4
+/*-preview.png
+/preview.png
+/mobile.png
+/sarvam-live.png
