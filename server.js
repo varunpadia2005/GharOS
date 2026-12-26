@@ -2,6 +2,14 @@ const http=require('node:http'),fs=require('node:fs')
 const files={'/':'index.html','/home.svg':'home.svg',...require('./build')}
 module.exports=http.createServer(async (req,res)=>{
 try{
+const auth=require('./accounts')
+const host=req.headers.host
+if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)||req.headers.origin&&req.headers.origin!=='http://'+host){res.writeHead(403);return res.end()}
+res.setHeader('X-Frame-Options','SAMEORIGIN')
+if(req.url==='/account')return await auth.account(req,res)
+if((req.url==='/parse'||req.url.startsWith('/voice/'))&&!auth.current(req)){
+ res.writeHead(401,{'Content-Type':'application/json'});return res.end(JSON.stringify({enabled:false,error:'Sign in for connected features.'}))
+}
 if(['/voice/config','/voice/listen','/voice/speak'].includes(req.url))return await require('./sarvam')(req,res)
 if(files[req.url]){
 res.setHeader('Content-Type',req.url==='/'?'text/html; charset=utf-8':req.url.endsWith('svg')?'image/svg+xml':'text/javascript; charset=utf-8')

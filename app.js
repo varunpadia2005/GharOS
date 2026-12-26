@@ -4,7 +4,7 @@ const initial=()=>({members:['Ananya','Rahul','Meera','Arjun'],balance:2500,end:
 let s=JSON.parse(localStorage.ghar||'null')||initial(),user=sessionStorage.person||s.members[0],lang=localStorage.lang||'en',page=0,days,free,daily,soon,brief,playing=false
 const links=['Overview','Inventory','Expenses','Survival Mode','Fridge Rescue','Family'],icons=['layout-dashboard','package','wallet','shield-check','cooking-pot','users']
 function btn(label,fn,i='',c=''){return `<button class="${c}" onclick="${fn}">${i?icon(i):''}${label}</button>`}
-function save(){localStorage.ghar=JSON.stringify(s);modal.close();render()}
+function save(kind='entry',extra={}){if(me)return saveAccount(kind,extra);localStorage.ghar=JSON.stringify(s);modal.close();render();return true}
 function go(n){page=n;modal.close();render();scrollTo(0,0)}
 function show(title,body){modal.innerHTML='<div class="line"><h2>'+title+'</h2>'+btn('','modal.close()','x')+'</div>'+body;modal.showModal();lucide.createIcons()}
 const field=(label,id,v='',type='number',min=0)=>`<label>${label}<input required type="${type}" min="${min}" id="${id}" value="${esc(v)}"></label>`
@@ -18,7 +18,7 @@ const food=soon.map(x=>x.name).join(', ')
 brief=({en:`You have ${cash(daily)} to spend today. ${food?'Use '+food+' soon to avoid waste.':'Check your pantry before shopping.'}`,hi:`आज का बजट ${daily} रुपये है। ${food?food+' जल्द इस्तेमाल करें।':'खरीदारी से पहले सामान जाँचें।'}`,bn:`আজকের বাজেট ${daily} টাকা। ${food?food+' শীঘ্রই ব্যবহার করুন।':'কেনাকাটার আগে মজুত দেখুন।'}`})[lang]
 const gap=s.minimum*days-free
 nav.innerHTML='<div class="brand">'+icon('house')+'<div>Ghar<span>OS</span></div></div>'+links.map((l,i)=>btn(l,'go('+i+')',icons[i],page===i?'active':'')).join('')+btn('Settings','settings()','settings','bottom')+btn('More','morePages()','ellipsis','more')
-root.innerHTML=`<header><div><h1>${page?links[page]:('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening')+', '+esc(user)+'!')}</h1><p>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="row"><select aria-label="Briefing language" onchange="setLanguage(this.value)">${['English','हिन्दी','বাংলা'].map((l,i)=>'<option value="'+['en','hi','bn'][i]+'" '+(['en','hi','bn'][i]===lang?'selected':'')+'>'+l+'</option>').join('')}</select>${btn('<span aria-label="Alerts">'+icon('bell')+'</span>','alertsView()','','bell')}${btn(esc(user[0]),'go(5)','','avatar')}</div></header>`
+root.innerHTML=`<header><div><h1>${page?links[page]:('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening')+', '+esc(user)+'!')}</h1><p>${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><div class="row"><select aria-label="Briefing language" onchange="setLanguage(this.value)">${['English','हिन्दी','বাংলা'].map((l,i)=>'<option value="'+['en','hi','bn'][i]+'" '+(['en','hi','bn'][i]===lang?'selected':'')+'>'+l+'</option>').join('')}</select>${btn('<span aria-label="Alerts">'+icon('bell')+'</span>','alertsView()','','bell')}${btn(me?me.avatar:esc(user[0]),'go(5)','','avatar')}</div></header>`
 const warning=!days?'Budget period ended. Set a new budget.':gap>0?cash(gap)+' short of your essentials target.':''
 const actions='<div class="actions">'+[['mic','Voice entry','entry(1)','#e1f3e8','#117553'],['scan-line','Scan receipt','entry(2)','#fff0d8','#ca7619'],['refrigerator','Fridge rescue','go(4)','#eee8ff','#8050ca'],['plus','Add expense','entry(0)','#e3efff','#3474bd']].map(([i,l,f,b,c])=>btn(badge(i,b,c)+l,f)).join('')+'</div>'
 const stock=(all=false)=>(all?s.stock:soon).map(x=>{
@@ -35,15 +35,21 @@ if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus'
 if(page===2)body=actions+card('Household ledger',log)
 if(page===3)body=card('PocketPilot · '+days+' days',btn('Adjust budget','settings()','sliders-horizontal')+'<p>'+ (warning||'Your daily essentials target is covered.')+'</p><p>After bills, travel and emergency funds, '+cash(free)+' remains for '+s.members.length+' people. Daily household target is '+cash(s.minimum)+'.</p>')+card('Daily plan',Array.from({length:days},(_,i)=>'<div class="entry">'+line('<b>Day '+(i+1)+'</b><p>'+esc(planMeal(i))+'</p>',cash(daily+(i>=days-free%days?1:0)))+'</div>').join(''))
 if(page===4)body=card('Cook from your pantry',btn('Scan fridge','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
-if(page===5)body=card('Family profiles','<p>Shared on this browser only. Select who is using GharOS.</p>'+s.members.map((m,i)=>btn(esc(m),'switchUser('+i+')',m===user?'check':'user')).join('')+'<form onsubmit="addMember(event)">'+field('New member','member','','text')+'<button>Add member</button></form>')+card('Shared activity',log)
-root.innerHTML+=body;lucide.createIcons();refreshSky();animatePage()
+if(page===5)body=me?familyView(log):card('Family profiles','<p>Shared on this browser only. Select who is using GharOS.</p>'+s.members.map((m,i)=>btn(esc(m),'switchUser('+i+')',m===user?'check':'user')).join('')+'<form onsubmit="addMember(event)">'+field('New member','member','','text')+'<button>Add member</button></form>')+card('Shared activity',log)
+if(online)nav.innerHTML+=btn(me?'Sign out':'Sign in','signOut()',me?'log-out':'log-in')
+if(!online&&page===5)body='<p class="foot">For individual accounts, start the GharOS server and <a href="http://127.0.0.1:3150">sign in locally</a>.</p>'+body
+if(online&&!me)body='<div class="line foot">Local demo · Browser only'+btn('Sign in','signOut()','','link')+'</div>'+body
+root.innerHTML+=body;
+if(viewer())for(const b of root.querySelectorAll('button'))if(/^(entry|edit|rescue)\(/.test(b.getAttribute('onclick')||'')){b.disabled=true;b.title='Read-only access'}
+lucide.createIcons();refreshSky();animatePage()
 }
 function settings(){
-show('Household budget','<form onsubmit="applyBudget(event)">'+field('Remaining money (₹)','money',s.balance)+field('Days until payday','period',days||12,'number',1)+['bills','travel','reserve','minimum'].map((k,i)=>field(['Upcoming bills','Travel','Emergency reserve','Minimum daily essentials for the family'][i]+' (₹)',k,s[k])).join('')+'<button class="primary">Save budget</button></form><p>Starts with sample household data. Changes stay in this browser.</p>'+btn('Reset demo','resetDemo()'))
+if(me&&!owner())return show('Household access','<p>Only the owner can change the budget.</p>'+btn('My profile','go(5)'))
+show('Household budget','<form onsubmit="applyBudget(event)">'+field('Remaining money (₹)','money',s.balance)+field('Days until payday','period',days||12,'number',1)+['bills','travel','reserve','minimum'].map((k,i)=>field(['Upcoming bills','Travel','Emergency reserve','Minimum daily essentials for the family'][i]+' (₹)',k,s[k])).join('')+'<button class="primary">Save budget</button></form>'+(me?'<p>Shared with everyone in your household.</p>':'<p>Starts with sample household data. Changes stay in this browser.</p>'+btn('Reset demo','resetDemo()')))
 $('period').max=365
 }
 function resetDemo(){if(confirm('Replace all local household data with the sample family?')){s=initial();user=sessionStorage.person=s.members[0];save()}}
-function applyBudget(e){e.preventDefault();s.balance=+$('money').value;s.end=today()+Number($('period').value);for(let k of ['bills','travel','reserve','minimum'])s[k]=+$(k).value;save()}
+function applyBudget(e){e.preventDefault();s.balance=+$('money').value;s.end=today()+Number($('period').value);for(let k of ['bills','travel','reserve','minimum'])s[k]=+$(k).value;save('budget')}
 function alertsView(){show('Household alerts','<p>'+esc(s.stock.filter(x=>x.end&&x.end<=today()+2).map(x=>x.name+(x.end<today()?' (past date)':'')).join(', ')||'No expiry alerts')+'</p>'+btn('Check inventory','go(1)'))}
 function logItem(name,cost=0){s.log.unshift({name,cost,by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
 function switchUser(i){user=sessionStorage.person=s.members[i];render()}
@@ -57,13 +63,13 @@ $('itemForm').onsubmit=e=>{e.preventDefault();let obj={name:$('item').value.trim
 function removeItem(i){logItem('Removed '+s.stock.splice(i,1)[0].name);save()}
 function entry(mode){
 show(['Add expense','Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly. You can undo it. Multi-item entries open for review.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>Choose a photo to send for recognition<input id="photo" type="file" accept="image/*" capture="environment" onchange="readPhoto(this,'+mode+')"></label>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount',''))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
-$('purchase').onsubmit=e=>{
+$('purchase').onsubmit=async e=>{
 e.preventDefault()
 let added=$('items').value.split('\n').map(row=>row.split(',').map(v=>v.trim())).filter(a=>a[0]).map(([name,q])=>({name,q:q||'Check quantity'}))
 if(mode===3&&!added.length)return $('status').textContent='Add at least one item.'
 let dup=added.filter(a=>s.stock.some(b=>b.name.toLowerCase()===a.name.toLowerCase()))
 if(dup.length&&!confirm('Already in stock: '+dup.map(a=>a.name).join(', ')+'. Save as another batch?'))return
-s.stock.push(...added);logItem($('description').value+(added.length?' · '+added.map(a=>a.name).join(', '):''),Number($('amount')?.value||0));save();if(mode===1&&sarvamEnabled)expenseReply()
+s.stock.push(...added);logItem($('description').value+(added.length?' · '+added.map(a=>a.name).join(', '):''),Number($('amount')?.value||0));if(await save()&&mode===1&&sarvamEnabled)expenseReply()
 }
 }
 async function readPhoto(el,mode){
@@ -71,10 +77,10 @@ try{const img=await createImageBitmap(el.files[0]),c=document.createElement('can
 async function parseInput(image,fridge){
 const status=$('status'),input=$('speech')?.value
 if(input&&!image&&sarvamEnabled&&answerVoice(input))return
-if(input&&!image&&quickExpense(input)){if(sarvamEnabled)expenseReply();return}
+if(input&&!image&&await quickExpense(input))return
 status.textContent='Reading…'
 try{
-let data=location.protocol==="file:"?{error:"Photo recognition requires the local server and an API key."}:await (await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,image,fridge})})).json()
+let data=!me?{error:"Photo recognition requires the local server and an API key."}:await (await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,image,fridge})})).json()
 if(status!==status)return
 if(data.error&&!image){
 let str=input.replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534)))
@@ -107,7 +113,7 @@ let meal=meals()[i]
 show(meal[0],potScene(meal)+'<form id="cook">'+field('Order you would have placed (₹)','order',320)+field('Extra ingredients purchased (₹)','extra',0)+'<p id="estimate"></p><p>Excludes groceries already paid for. Confirm only after cooking. Extra cost will be logged. Update remaining quantities in Inventory.</p><button class="primary">Confirm meal and savings</button></form>')
 const estimate=()=>Math.max(0,$('order').value-$('extra').value)
 animateMeal();$('cook').oninput=()=>{$('estimate').textContent=cash(estimate())+' estimated avoided spending'};$('cook').oninput()
-$('cook').onsubmit=e=>{e.preventDefault();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value);page=1;save()}
+$('cook').onsubmit=e=>{e.preventDefault();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value);page=1;save('entry',{meal:true,saving:estimate()})}
 }
-window.onstorage=e=>{if(e.key==='ghar'){s=JSON.parse(e.newValue);modal.close();render()}}
-render()
+window.onstorage=e=>{if(!me&&e.key==='ghar'&&e.newValue&&!document.body.classList.contains('gate')){s=JSON.parse(e.newValue);modal.close();render()}}
+boot()

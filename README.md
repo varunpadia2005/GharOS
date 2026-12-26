@@ -1,8 +1,21 @@
+# GharOS household accounts
+
+Start the current Node 24 server with node server.js for local accounts without connected AI. For Sarvam use the Windows launcher below. Restart an older running server first. Visit http://127.0.0.1:3150 and choose Create home. Pick a username and a unique passphrase of at least 12 characters. There is no email recovery. You can start empty or opt into the demo budget. Existing browser-only records stay separate.
+
+In Family choose Invite someone. Give the single-use code privately to a trusted household member. Codes expire in 24 hours. Use Join home from a different browser profile on the same computer, or sign out first. Sessions in the same browser profile share a cookie and last up to 12 hours. A password change signs out other sessions.
+
+- Owner manages the household budget, invitations and access. Removing a member removes the account and retains prior entries.
+- Member can record expenses, edit pantry items and confirm savings.
+- Viewer can read household data and manage their own profile.
+- All signed-in users can see the full household activity history. Household changes refresh approximately every seven seconds while the page is visible. A stale update requires a retry.
+
+The database lives in .gharos/accounts.sqlite. Keep it private and backed up. Passwords are hashed, but household records are stored unencrypted. This is a local single-computer app. Do not expose this server publicly. The standalone HTML runs the browser demo only. Connected AI requires sign-in. Use separate sample data for demos.
+
 # GharOS · Sarvam voice demo
 
 Use Node.js 24 and Chrome on Windows. Double-click Start-GharOS.cmd. The launcher installs missing production dependencies, then reads SARVAM_API_KEY from the environment or .env. Without either it asks for a hidden key for this session. Keep the terminal open and visit http://127.0.0.1:3150. The key stays on the local server. Do not share .env or record the key.
 
-1. Choose हिन्दी and check for Sarvam AI next to the orb. The label indicates configuration only.
+1. Sign in or create a home with the example budget. Choose हिन्दी and check for Sarvam AI next to the orb. The label indicates configuration only.
 2. Click the orb, click Speak now, allow microphone access, say “आज का बजट कितना है?” and click Stop & send.
 3. Show the Saaras v4 transcript and the Bulbul v3 spoken reply. The initial sample is ₹2,500 remaining and ₹116 available today.
 4. Say “सब्जी 450 रुपये” to try an expense. A simple label and numeric amount logs immediately. Review more complex entries before confirming.

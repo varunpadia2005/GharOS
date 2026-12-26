@@ -32,6 +32,7 @@ global.fetch=async(url,{headers,body})=>{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto('http://127.0.0.1:'+server.address().port)
+ await p.evaluate(async()=>{await enterAccount(await api('create',{handle:'voice',name:'Voice',password:'test-password-only',home:'Demo',lang:'en',sample:true}))})
  await p.locator('.provider').getByText('Sarvam AI').waitFor()
  await p.selectOption('header select','hi')
  await p.click('.orbButton')

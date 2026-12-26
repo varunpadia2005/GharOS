@@ -7,6 +7,7 @@ const assets = {
   '/house.js':'home.svg',
   '/living.js':'living.js',
   '/voice.js':'voice.js',
+  '/family.js':'family.js',
   '/app.js':'app.js'
 }
 module.exports = assets

@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "node test.js && node living.test.js && node voice.test.js",
+    "test": "node test.js && node living.test.js && node voice.test.js && node account.test.js",
     "start": "node --env-file-if-exists=.env server.js",
     "build": "node build.js"
   },

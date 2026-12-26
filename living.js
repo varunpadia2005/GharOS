@@ -20,16 +20,17 @@ function listen(){
   r.onerror=()=>{if(r===recognition)status.textContent='Could not hear you. Check microphone access or type your entry.'}
   try{r.start();status.textContent='Listening…'}catch{r.onerror()}
 }
-function quickExpense(input){
+async function quickExpense(input){
   const text=input.trim().replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534)))
   const match=text.match(/^([\p{L}\p{M} ]{2,40}?)\s+(?:₹\s*|rs\.?\s*)?(\d{1,6})(?:\s*(?:rupees|रुपये|টাকা))?[.।]?$/iu)
   if(!match||!+match[2])return false
   const name=match[1].trim(),cost=+match[2]
   if(!name||/\b(?:kg|litre|gram|kilo|and)\b/i.test(name))return false
   logItem(name,cost)
-  const record=s.log[0]
   page=0
-  save()
+  if(!await save('entry',{quick:true}))return true
+  const record=s.log[0]
+  if(sarvamEnabled)expenseReply()
   scrollTo(0,0)
   document.querySelector('.notice')?.remove()
   const notice=document.createElement('div')
@@ -37,6 +38,7 @@ function quickExpense(input){
   notice.setAttribute('role','status')
   notice.innerHTML=esc(name)+' · '+cash(cost)+' logged <button>Undo</button>'
   notice.querySelector('button').onclick=()=>{
+    if(me){notice.remove();return save('undo',{item:record.id})}
     const idx=s.log.indexOf(record)
     if(idx>=0){s.log.splice(idx,1);s.balance+=cost;save()}
     notice.remove()

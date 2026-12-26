@@ -66,3 +66,43 @@ main{padding-bottom:110px}
 .voicePanel{background:#e4f4e9;color:#15523f;border-radius:12px;padding:12px;margin:12px 0}
 .voicePanel audio{display:block;max-width:100%}
 @media(max-width:410px){.hero .tag{gap:7px;font-size:10px;letter-spacing:.6px}}
+.gate aside{display:none}
+.gate{min-height:100vh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at top left,#e2f5e7,transparent 65%),#f8f8f2}
+.gate main{display:grid;grid-template-columns:1fr 1fr;width:min(965px,100%);padding:0;margin:0;background:white;box-shadow:0 22px 70px #13362a12;border-radius:26px;overflow:hidden}
+.welcome{position:relative;padding:44px 38px;background:linear-gradient(150deg,#e6f6dc,#c2e8db);min-height:570px;overflow:hidden}
+.welcome h1{font-size:clamp(32px,3.4vw,45px);line-height:1.1;color:#154d3d;letter-spacing:-1.6px}
+.welcome .brand{margin:0 0 42px}
+.welcome p{color:#375a4e;max-width:300px;font-size:17px;margin-top:16px}
+.welcome .landscape{width:100%;z-index:0}
+.welcome :is(.rooster,.moon){display:none}
+.welcome .orbit{transform:translate(208px,54px)}
+.signin{padding:44px;align-self:center}
+.signin h2{font-size:27px;margin:10px 0 18px}
+.tabs{display:flex;gap:3px;background:#f3f6f2;border-radius:12px;padding:4px}
+.tabs button{font-size:14px;flex:1;justify-content:center;padding:10px 3px;white-space:nowrap}
+.tabs .active{background:white;box-shadow:0 1px 5px #152e2415}
+.signin select{display:block;width:100%;margin-top:6px}
+.signin .primary{width:100%;justify-content:center;margin:16px 0 10px}
+.signin .link{margin:6px auto}
+.signin small{display:block;text-align:center}
+.sample{display:flex;align-items:center;gap:8px}
+.sample input{margin:0;width:auto}
+#authError,.remove{color:#ac3822}
+.familyHead{margin-top:20px}
+.familyHead .row,.member .row{flex-wrap:wrap;margin-top:14px}
+.member h3,header h1,.familyHead h2,.entry{overflow-wrap:anywhere}
+.portrait{font-size:28px;background:#e4f5eb;padding:10px;border-radius:18px}
+.member p{margin:18px 0 8px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:940px){aside button:last-child:not(.more){display:none}}
+@media(max-width:760px){
+.gate{padding:12px}
+.gate main{display:block;max-width:480px}
+.welcome{padding:20px;min-height:115px}
+.welcome .brand{margin:0 0 12px}
+.welcome h1{font-size:19px;letter-spacing:-.5px}
+.welcome p{display:none}
+.welcome .landscape{position:absolute;width:49%;margin:0}
+.signin{padding:22px 18px}
+.tabs button{font-size:12px}
+}

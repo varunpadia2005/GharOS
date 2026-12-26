@@ -6,13 +6,6 @@ function voiceInfo(){
     '<div class="foot">Sarvam AI · Saaras v4 → Bulbul v3 · '+lang+'-IN</div><p>Audio and replies are sent to Sarvam. Tap Speak now, then Stop & send. Try “आज का बजट कितना है?”</p>':
     '<div class="foot">Browser voice · For Sarvam, run Start-GharOS.cmd with your API key and open the local dashboard.</div>'
 }
-if(location.protocol!=='file:'){
-  fetch('/voice/config').then(r=>r.json()).then(config=>{
-    sarvamEnabled=config.enabled
-    const label=document.querySelector('.provider')
-    if(label)label.textContent=provider()
-  }).catch(()=>{})
-}
 function stopReply(){
   replyId++
   replyAudio?.pause()
@@ -115,4 +108,4 @@ modal.addEventListener('close',()=>{
   recorder=null
   if(modal.querySelector('.voicePanel')){modal.querySelector('.voicePanel').remove();if(!root.querySelector('.voicePanel'))stopReply()}
 })
-function setLanguage(value){if(sarvamEnabled)stopReply();lang=value;localStorage.lang=value;render()}
+function setLanguage(value){if(sarvamEnabled)stopReply();lang=value;if(me)return changeAccount('profile',{avatar:me.avatar,name:me.name,lang});localStorage.lang=value;render()}
