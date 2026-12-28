@@ -5,7 +5,7 @@ module.exports=async function voice(req,res){
   res.setHeader('Cache-Control','no-store')
   function send(code,data){res.writeHead(code);res.end(JSON.stringify(data))}
   if(req.url==='/voice/config')return send(200,{enabled:Boolean(key),vision:Boolean(process.env.OPENAI_API_KEY)})
-  if(!key)return send(503,{error:'Set SARVAM_API_KEY in .env and restart GharOS.'})
+  if(!key)return send(503,{error:'Sarvam is not connected on this server.'})
   if(req.method!=='POST'||req.headers['x-gharos']!=='voice')return send(403,{error:'Invalid request'})
   const stt=req.url==='/voice/listen'
   const language_code=req.headers['x-language']
@@ -20,6 +20,22 @@ module.exports=async function voice(req,res){
   const raw=Buffer.concat(chunks)
   const headers={'api-subscription-key':key}
   let body
+  if(req.url==='/voice/intent'||req.url==='/voice/translate'){
+    const input=raw.toString().trim(),translate=req.url==='/voice/translate'
+    if(!input||input.length>1200)return send(400,{error:'Try a shorter request.'})
+    const payload=translate?{input,source_language_code:'en-IN',target_language_code:language_code,model:'sarvam-translate:v1'}:{
+      model:'sarvam-105b-conversations',temperature:0,max_tokens:650,response_format:{type:'json_object'},
+      messages:[{role:'system',content:'Classify a household utterance. Return JSON {intent,rows,price}. intent is one of spend (past expenses stated, never questions), afford (hypothetical purchase), balance, leaks (saving advice), report (monthly spending), pantry (expiry and recipes), goals, bills, unknown. For spend extract up to 12 rows {name,cost,category} using only explicit whole rupee prices, never quantities or totals twice. Category must be Groceries, Food, Travel, Fuel, Rent, Bills, Shopping, Entertainment, Subscriptions, Education, Health, Home or Other. For afford extract price in rupees. Never invent details.'},{role:'user',content:input}]
+    }
+    try{
+      const result=await fetch(base+(translate?'translate':'v1/chat/completions'),{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(16000)})
+      if(!result.ok)return send(502,{error:'Sarvam unavailable'})
+      const data=await result.json()
+      if(translate&&data.translated_text)return send(200,{text:data.translated_text})
+      const {intent,rows,price}=JSON.parse(data.choices[0].message.content)
+      return send(200,{intent,rows,price})
+    }catch{return send(502,{error:'Sarvam could not read this request.'})}
+  }
   if(stt){
     const type=req.headers['content-type']?.split(';')[0]
     if(!raw.length||!['audio/webm','audio/mp4','audio/ogg','audio/wav'].includes(type))return send(400,{error:'No supported audio received.'})

@@ -21,7 +21,7 @@ async function handle(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('Content-Type','application/json')
  const fail=(code,error)=>{res.statusCode=code;res.end(JSON.stringify({error}))}
- if(!['account','parse','voice/config','voice/listen','voice/speak'].includes(op))return fail(404,'Unknown endpoint')
+ if(!['account','parse','voice/config','voice/listen','voice/speak','voice/intent','voice/translate'].includes(op))return fail(404,'Unknown endpoint')
  if(req.headers.origin&&req.headers.origin!=='https://'+req.headers.host)return fail(403,'This request needs the original site.')
  if(limit(req.headers['x-real-ip']||req.headers['x-forwarded-for']||'unknown'))return fail(429,'Please slow down and try again shortly.')
  if(op!=='voice/config'&&req.method!=='POST')return fail(405,'Use POST.')

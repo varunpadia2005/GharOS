@@ -14,12 +14,12 @@ res.setHeader('Cache-Control','no-store')
 const host=req.headers.host
 if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)||req.headers.origin&&req.headers.origin!=='http://'+host){res.writeHead(403);return res.end()}
 res.setHeader('X-Frame-Options','SAMEORIGIN')
-if(postgres&&['/account','/voice/config','/voice/listen','/voice/speak','/parse'].includes(req.url))return await require('./postgres').serve(req,res,req.url.slice(1))
+if(postgres&&['/account','/voice/config','/voice/listen','/voice/speak','/voice/intent','/voice/translate','/parse'].includes(req.url))return await require('./postgres').serve(req,res,req.url.slice(1))
 if(req.url==='/account')return await auth.account(req,res)
 if((req.url==='/parse'||req.url.startsWith('/voice/'))&&!await auth.current(req)){
  res.writeHead(401,{'Content-Type':'application/json'});return res.end(JSON.stringify({enabled:false,error:'Sign in for connected features.'}))
 }
-if(['/voice/config','/voice/listen','/voice/speak'].includes(req.url))return await require('./sarvam')(req,res)
+if(['/voice/config','/voice/listen','/voice/speak','/voice/intent','/voice/translate'].includes(req.url))return await require('./sarvam')(req,res)
 if(req.url==='/sw.js'){
  res.setHeader('Content-Type','text/javascript')
  return res.end(require('./worker-build')(Object.keys(require('./build'))))
