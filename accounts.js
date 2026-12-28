@@ -1,4 +1,4 @@
-const operations=['correct','plan','buy','unplan']
+const operations=['batch','goal','fund','reminder','settle','correct','plan','buy','unplan']
 const applyOperation=require('./household')
 const {DatabaseSync}=require('node:sqlite')
 const {randomBytes,createHash,scrypt,timingSafeEqual}=require('node:crypto')
@@ -45,7 +45,8 @@ async function session(req,res,id){
 async function snapshot(person){
  const home=await one('SELECT * FROM homes WHERE id=?',person.home)
  const people=await all('SELECT id,name,role,lang,avatar FROM people WHERE home=? ORDER BY id',person.home)
- return {features:{voice:!!process.env.SARVAM_API_KEY?.trim(),vision:!!process.env.OPENAI_API_KEY},calendarOffset,id:person.id,handle:person.handle,home:home.name,version:home.version,people,state:JSON.parse(home.data)}
+ const state=JSON.parse(home.data)
+ return {insights:require('./insights')(state,calendarOffset??-new Date().getTimezoneOffset()),features:{voice:!!process.env.SARVAM_API_KEY?.trim(),vision:!!process.env.OPENAI_API_KEY},calendarOffset,id:person.id,handle:person.handle,home:home.name,version:home.version,people,state}
 }
 function newHome(sample){
  const base={balance:0,end:day()+30,bills:0,travel:0,reserve:0,minimum:0,stock:[],log:[],rescued:0,saved:0}
@@ -57,7 +58,7 @@ async function update(person,b){
  check(person.role!=='Viewer',403,'Viewers cannot change household data.')
  check(home.version===b.version,409,'The household changed. Latest data loaded. Please retry.')
  const data=JSON.parse(home.data)
- if(operations.includes(b.action))applyOperation(data,person,b,token())
+ if(operations.includes(b.action))applyOperation(data,person,b,token(),calendarOffset??-new Date().getTimezoneOffset())
  else if(b.action==='budget'){
   check(person.role==='Owner',403,'Only the owner can set the budget.')
   for(const k of ['balance','bills','travel','reserve','minimum']){check(money(b[k]));data[k]=b[k]}
@@ -101,8 +102,16 @@ async function account(req,res){
   const me=await current(req)
   if(a==='current'){
    if(!me)return send(null)
-   if(b.id===me.id&&b.version===(await one('SELECT version FROM homes WHERE id=?',me.home)).version)return send({unchanged:true})
+   if((b.day==null||b.day===day())&&b.id===me.id&&b.version===(await one('SELECT version FROM homes WHERE id=?',me.home)).version)return send({unchanged:true})
    return send(await snapshot(me))
+  }
+  if(a==='projection'){
+   check(me&&me.id===b.id,401,'Please sign in again.')
+   check(money(b.price))
+   const home=await one('SELECT version,data FROM homes WHERE id=?',me.home)
+   check(home.version===b.version,409,'Budget changed. Refresh and retry.')
+   const x=JSON.parse(home.data)
+   return send(require('./insights').purchaseProjection(x.balance-x.bills-x.travel-x.reserve,Math.max(0,x.end-day()),x.minimum,b.price))
   }
   if(a==='logout'){await session(req,res,null);return send(null)}
   if(['login','create','join','password'].includes(a)){

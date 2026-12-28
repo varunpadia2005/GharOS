@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "migrate": "node migrate.js",
-    "test": "node postgres.test.js && node pwa.test.js && node cache.test.js && node test.js && node living.test.js && node voice.test.js && node account.test.js && node workflow.test.js",
+    "test": "node insights.test.js && node postgres.test.js && node pwa.test.js && node cache.test.js && node test.js && node living.test.js && node voice.test.js && node account.test.js && node workflow.test.js",
     "start": "node --env-file-if-exists=.env server.js",
     "build": "node build.js"
   },

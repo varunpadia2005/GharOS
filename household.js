@@ -1,11 +1,40 @@
 /* Shared operations for the browser-only household and signed-in homes.
    Signed-in requests always run again against the server's current state. */
-function householdOperation(state, actor, op, id) {
+function householdOperation(state, actor, op, id, offset=-new Date().getTimezoneOffset()) {
   function requireValue(ok, message) {
     if (!ok) throw Object.assign(new Error(message), {status:400})
   }
   const validText=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max
   const validAmount=value=>Number.isSafeInteger(value)&&value>=0&&value<=1000000000
+  if(op.action==='batch'){
+    requireValue(Array.isArray(op.rows)&&op.rows.length&&op.rows.length<=12&&op.rows.every(r=>r&&validText(r.name,100)&&validText(r.category,40)&&validAmount(r.cost)&&r.cost>0),'Check expense amounts.')
+    const at=Date.now()
+    op.rows.forEach((r,i)=>{
+      state.balance-=r.cost
+      state.log.unshift({id:id+'-'+i,name:r.name.trim(),cost:r.cost,category:r.category,kind:'expense',by:actor.name,byId:actor.id,at,date:new Date(at+offset*60000).toLocaleDateString('en-IN',{timeZone:'UTC'})})
+    })
+    return
+  }
+  if(op.action==='goal'||op.action==='reminder'){
+    const goal=op.action==='goal',items=goal?(state.goals??=[]):(state.reminders??=[])
+    requireValue(items.length<200&&validText(op.name,80)&&validAmount(op.cost)&&op.cost>0,'Check the name and amount.')
+    requireValue(goal||Number.isInteger(op.day)&&op.day>0&&op.day<100000,'Select a date.')
+    items.push({id,name:op.name.trim(),cost:op.cost,...(goal?{saved:0}:{day:op.day,paid:false})})
+    return
+  }
+  if(op.action==='fund'){
+    const goal=state.goals?.find(g=>g.id===op.item)
+    requireValue(goal&&validAmount(op.cost)&&op.cost>0&&goal.saved+op.cost<=goal.cost&&op.cost<=state.balance-state.bills-state.travel-state.reserve,'Check the remaining goal and available balance.')
+    goal.saved+=op.cost
+    state.balance-=op.cost
+    return
+  }
+  if(op.action==='settle'){
+    const bill=state.reminders?.find(b=>b.id===op.item)
+    requireValue(bill,'Unknown reminder.')
+    bill.paid=!bill.paid
+    return
+  }
   const list=state.shopping??=[]
   if(op.action==='correct'){
     const row=state.log.find(x=>x.id===op.item)
