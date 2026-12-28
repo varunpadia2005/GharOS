@@ -29,10 +29,10 @@ return `<button class="line entry ${x.end&&d<=2?(d<=1?"urgent":"soon"):""}" styl
 }).join('')||'<p>No items here yet.</p>'
 const colors=['#218567','#f2b857','#8b82d6','#ef8966'],values=[Math.max(free,0),s.travel,s.bills,s.reserve],sum=values.reduce((a,b)=>a+b,0)||1
 const budget=budgetCard(values,colors,sum)
-const log=s.log.map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b><small>'+esc(x.by)+' · '+esc(x.date)+'</small>','<b>'+cash(x.cost)+'</b>')+'</div>').join('')||'<p>New household entries will appear here.</p>'
+const log=(page===5?s.log:s.log.slice(0,5)).map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b><small>'+esc(x.by)+' · '+esc(x.date)+'</small>','<b>'+cash(x.cost)+'</b>')+'</div>').join('')||'<p>New household entries will appear here.</p>'
 const card=(t,b)=>'<section class="card" style="margin-top:20px"><h2>'+t+'</h2>'+b+'</section>'
 let body=''
-if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><h2>Quick actions</h2>${actions}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
+if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><div class="line"><h2>Quick actions</h2>${btn('Can I afford it?','affordability()','calculator','tryPrice')}</div>${actions}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
 if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus')+stock(true))+shoppingView()
 if(page===2)body=actions+ledgerView()
 if(page===6)body=shoppingView()
@@ -40,7 +40,7 @@ if(page===3)body=card('PocketPilot · '+days+' days',btn('Adjust budget','settin
 if(page===4)body=card('Cook from your pantry',btn(visionEnabled?'Scan fridge':'Add from photo','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+(meals().length?'':'<p class="foot">No complete recipes yet. Try bread with paneer or tomatoes, or rice with dal.</p>')+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
 if(page===5)body=me?familyView(log):card('Family profiles','<p>Shared on this browser only. Select who is using GharOS.</p>'+s.members.map((m,i)=>btn(esc(m),'switchUser('+i+')',m===user?'check':'user')).join('')+'<form onsubmit="addMember(event)">'+field('New member','member','','text')+'<button>Add member</button></form>')+card('Shared activity',log)
 if(!page&&s.shopping?.length)body+=shoppingView()
-if(online)nav.innerHTML+=btn(me?'Sign out':'Sign in','signOut()',me?'log-out':'log-in')
+if(online)nav.innerHTML+=installButton()+btn(me?'Sign out':'Sign in','signOut()',me?'log-out':'log-in')
 if(!online&&page===5)body='<p class="foot">For individual accounts, start the GharOS server and <a href="http://127.0.0.1:3150">sign in locally</a>.</p>'+body
 if(!online&&!page)body='<div class="line foot">Offline household · Saved in this browser<a href="http://127.0.0.1:3150/">Open server app</a></div>'+body
 if(online&&!me)body='<div class="line foot">Local demo · Browser only'+btn('Sign in','signOut()','','link')+'</div>'+body
@@ -94,7 +94,7 @@ try{await parseInput(photo,mode===3)}finally{el.disabled=false}}catch{$('status'
 async function parseInput(image,fridge){
 const status=$('status'),input=$('speech')?.value
 if(!image&&!input?.trim())return status.textContent='Speak or type a purchase first.'
-if(input&&!image&&answerVoice(input))return
+if(input&&!image&&(voicePurchase(input)||answerVoice(input)))return
 if(input&&!image&&await quickExpense(input))return
 status.textContent='Reading…'
 try{

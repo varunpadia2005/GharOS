@@ -1,5 +1,5 @@
 function morePages(){
-  show('More',btn('Shopping','go(6)','shopping-basket')+btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings'))
+  show('More',btn('Shopping','go(6)','shopping-basket')+btn('Fridge Rescue','go(4)','cooking-pot')+btn('Family','go(5)','users')+btn('Settings','settings()','settings')+installButton())
 }
 let recognition
 modal.addEventListener('close',()=>{recognition?.abort();recognition=null})

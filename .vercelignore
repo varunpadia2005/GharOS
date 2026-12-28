@@ -9,5 +9,6 @@
 *.wav
 *.mp4
 *.png
+!pwa/*.png
 node_modules
 .git

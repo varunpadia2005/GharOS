@@ -113,3 +113,73 @@ const ingredientNames={tomato:'tomatoes|tamatar|टमाटर|টমেটো'
 function ingredientMatch(k,name){
  return [k,...(ingredientNames[k]||'').split('|')].some(v=>v&&name.toLowerCase().includes(v))
 }
+
+function previewPurchase(price){
+ const available=free-price
+ const allowance=days?Math.floor(Math.max(0,available)/days):0
+ const gap=Math.max(0,s.minimum*days-available)
+ const previousGap=Math.max(0,s.minimum*days-free)
+ return {available,allowance,gap,addedGap:gap-previousGap}
+}
+function affordability(price=0){
+ if(!days){
+  show('Budget period ended','<p>Set the next payday and balance before checking a purchase.</p>'+btn('Budget settings','settings()'))
+  return
+ }
+ show('Can I afford it?',`
+   <p>Try a price before buying. Your balance stays unchanged.</p>
+   <form id="whatIf">
+   <label>Price (₹)<input id="tryPrice" type="number" min="0" max="1000000000" step="1" value="${price||''}" placeholder="Enter a price" required></label>
+   <div class="presets">${[100,250,500,1000].map(v=>'<button type="button" onclick="setPrice('+v+')">'+cash(v)+'</button>').join('')}</div>
+   <label>Adjust price<input id="priceSlider" type="range" min="0" step="1" max="${Math.max(1000,s.balance,price)}" value="${price}" aria-label="Adjust price"></label>
+   <div id="projection" aria-live="polite"></div>
+   <p>Based on ${days} days and ${cash(s.travel+s.reserve+s.bills)} set aside. Unpaid shopping list items are excluded.</p>
+   ${viewer()?'':'<button class="primary">Plan this purchase</button>'}
+   </form>`)
+ $('tryPrice').oninput=()=>setPrice(Number($('tryPrice').value),false)
+ $('priceSlider').oninput=()=>setPrice(Number($('priceSlider').value))
+ $('whatIf').onsubmit=e=>{
+  e.preventDefault()
+  if(viewer())return
+  const cost=Number($('tryPrice').value)
+  planItem()
+  $('plannedPrice').value=cost
+  $('plannedName').focus()
+ }
+ setPrice(price,false)
+}
+function setPrice(value,replace=true){
+ if(replace)$('tryPrice').value=value
+ if(value>Number($('priceSlider').max)&&value<=1e9)$('priceSlider').max=value
+ if(!$('tryPrice').validity.valid&&$('tryPrice').value!==''){
+  $('projection').textContent='Use a positive whole rupee amount.'
+  return
+ }
+ $('priceSlider').value=value
+ const {allowance,gap,addedGap,available}=previewPurchase(value)
+ const message=available<0?cash(-available)+' beyond the unreserved budget.':
+   gap?cash(gap)+' below your essentials target'+(addedGap&&gap>addedGap?' · '+cash(addedGap)+' more than before.':'.'):
+   cash(available-s.minimum*days)+' left after your daily essentials target.'
+ $('projection').innerHTML=`<section class="projection ${gap?'tight':''}">
+    <div class="line"><div>Daily budget now<h2>${cash(daily)}</h2></div><span>→</span><div>After purchase<h2>${cash(allowance)}</h2></div></div>
+    <progress max="${Math.max(free,1)}" value="${Math.max(available,0)}"></progress>
+    <b>${message}</b></section>`
+}
+function voicePurchase(text){
+ const query=text.replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534))).replace(/(\d),(?=\d)/g,'$1').replace(/(\d),(?=\d)/g,'$1')
+ if(!/afford|can i (buy|spend)|what if|खरीद|खर्च कर|ले लूं|ले लूँ| কিন|কিনতে|খরচ কর/i.test(query))return false
+ const amounts=query.match(/\d+/g)
+ if(!days||amounts?.length!==1||+amounts[0]>1e9||/\d\.\d/.test(query)){
+  $('status').textContent=days?'Ask about one price in whole rupees.':'Set your next payday first.'
+  return true
+ }
+ const price=Number(amounts[0])
+ const {allowance,gap}=previewPurchase(price)
+ affordability(price)
+ speakReply(phrase(
+  'After spending '+price+' rupees, your daily budget would be '+allowance+' rupees.'+(gap?' Your essentials would be short by '+gap+' rupees.':''),
+  price+' रुपये खर्च करने पर रोज़ का बजट '+allowance+' रुपये होगा।'+(gap?' ज़रूरी खर्चों के लिए '+gap+' रुपये कम पड़ेंगे।':''),
+  price+' টাকা খরচ করলে প্রতিদিনের বাজেট হবে '+allowance+' টাকা।'+(gap?' প্রয়োজনীয় খরচের জন্য '+gap+' টাকা কম পড়বে।':'')
+ ))
+ return true
+}

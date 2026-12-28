@@ -52,6 +52,14 @@ global.fetch=async(url,{headers,body})=>{
  await p.locator('main .voicePanel').getByText('Bulbul v3').waitFor()
  assert.equal(await p.evaluate(()=>s.balance),2050)
  assert.match(calls[3],/2050/)
+ await p.waitForFunction(()=>!playing)
+ transcript='क्या मैं ५०० रुपये खर्च कर सकता हूँ?'
+ await p.click('.orbButton')
+ await speak()
+ await p.locator('#projection').waitFor()
+ await p.locator('dialog .voicePanel b').waitFor()
+ assert.match(calls[5],/500.*37/)
+ assert.equal(await p.evaluate(()=>s.balance),2050)
  assert.deepEqual(errors,[])
  console.log('Mock Sarvam Hindi STT, budget question, WAV playback and expense reply passed')
  }finally{global.fetch=original;await b.close();server.close()}

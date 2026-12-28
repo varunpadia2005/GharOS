@@ -1,7 +1,9 @@
 const http=require('node:http'),fs=require('node:fs')
 const persistent=require.main===module
 if(persistent)fs.mkdirSync('.gharos',{recursive:true})
-const auth=require('./accounts')(persistent?'.gharos/accounts.sqlite':':memory:')
+const postgres=persistent&&!!(process.env.DATABASE_URL||process.env.POSTGRES_URL)
+const auth=postgres?null:require('./accounts')(persistent?'.gharos/accounts.sqlite':':memory:')
+const compactIcons=require('./build').iconBundle()
 const files={'/':'index.html','/GharOS.html':'GharOS.html','/home.svg':'home.svg',...require('./build')}
 module.exports=http.createServer(async (req,res)=>{
 try{
@@ -12,20 +14,30 @@ res.setHeader('Cache-Control','no-store')
 const host=req.headers.host
 if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)||req.headers.origin&&req.headers.origin!=='http://'+host){res.writeHead(403);return res.end()}
 res.setHeader('X-Frame-Options','SAMEORIGIN')
+if(postgres&&['/account','/voice/config','/voice/listen','/voice/speak','/parse'].includes(req.url))return await require('./postgres').serve(req,res,req.url.slice(1))
 if(req.url==='/account')return await auth.account(req,res)
-if((req.url==='/parse'||req.url.startsWith('/voice/'))&&!auth.current(req)){
+if((req.url==='/parse'||req.url.startsWith('/voice/'))&&!await auth.current(req)){
  res.writeHead(401,{'Content-Type':'application/json'});return res.end(JSON.stringify({enabled:false,error:'Sign in for connected features.'}))
 }
 if(['/voice/config','/voice/listen','/voice/speak'].includes(req.url))return await require('./sarvam')(req,res)
+if(req.url==='/sw.js'){
+ res.setHeader('Content-Type','text/javascript')
+ return res.end(require('./worker-build')(Object.keys(require('./build'))))
+}
+if(['/manifest.webmanifest','/icon-180.png','/icon-192.png','/icon-512.png','/maskable.png'].includes(req.url)){
+ res.setHeader('Content-Type',req.url.endsWith('.png')?'image/png':'application/manifest+json')
+ return res.end(fs.readFileSync('pwa'+req.url))
+}
 if(Object.hasOwn(files,req.url)){
 res.setHeader('Content-Type',(req.url==='/'||req.url==='/GharOS.html')?'text/html; charset=utf-8':req.url.endsWith('svg')?'image/svg+xml':'text/javascript; charset=utf-8')
 if(req.url==='/')return res.end(fs.readFileSync('index.html','utf8').replace('<!--sky-->',fs.readFileSync('sky.css','utf8')))
+if(req.url==='/icons.js')return res.end(compactIcons)
 if(req.url==='/house.js')return res.end('const houseSVG='+JSON.stringify(fs.readFileSync('home.svg','utf8')))
 return res.end(fs.readFileSync(files[req.url]))
 }
 if(req.url!='/parse'||req.method!='POST'||req.headers['content-type']!='application/json'){res.writeHead(404);return res.end()}
 return await require('./parse')(req,res)
-}catch{res.end(JSON.stringify({error:'Could not read this entry. Check your connection and API configuration or enter it manually.'}))}
+}catch{res.statusCode=503;res.end(JSON.stringify({error:'Could not read this entry. Check your connection and API configuration or enter it manually.'}))}
 })
 const server=module.exports
 if(require.main===module){

@@ -3,6 +3,7 @@ const online=location.protocol!=='file:'&&!location.pathname.endsWith('/GharOS.h
 const owner=()=>me?.role==='Owner'
 const viewer=()=>me?.role==='Viewer'
 async function api(action,payload={}){
+ if(!navigator.onLine)throw Error('Reconnect to use your shared household.')
  const res=await fetch('/account',{method:'POST',headers:{'Content-Type':'application/json','X-GharOS':'account'},body:JSON.stringify({action,id:me?.id,...payload})})
  const data=await res.json()
  if(!res.ok){
@@ -26,7 +27,7 @@ function authScreen(mode='login'){
  ${login?'':languages('en')}
  ${mode==='create'?'<label class="sample"><input name="sample" type="checkbox"> Start with the ₹2,500 example budget and pantry</label>':''}
  <p role="alert" id="authError"></p><button class="primary">${login?'Sign in':title}${icon('arrow-right')}</button>
- </form>${btn('Explore local demo','startDemo()','play','link')}<small>Use a unique password. For demos, use sample data.</small></section>`
+ </form>${installButton()}${btn('Explore local demo','startDemo()','play','link')}<small>Use a unique password. For demos, use sample data.</small></section>`
  lucide.createIcons()
  $('access').onsubmit=async e=>{
   e.preventDefault()
@@ -58,29 +59,51 @@ async function enterAccount(data){
  adopt(data)
  lang=me.lang
  document.body.classList.remove('gate')
- sarvamEnabled=await fetch('/voice/config').then(r=>r.json()).then(c=>{visionEnabled=!!c.vision;return c.enabled}).catch(()=>false)
+ sarvamEnabled=!!data.features?.voice
+ visionEnabled=!!data.features?.vision
  render()
 }
+window.addEventListener('hashchange',()=>{
+ if(online&&/^#join=[A-Za-z0-9_-]{32}$/.test(location.hash))location.reload()
+})
 async function boot(){
  if(!online)return startDemo()
  try{
   const data=await api('current')
-  if(data)await enterAccount(data)
-  else authScreen()
- }catch{authScreen();$('authError').textContent='Start the updated GharOS server to sign in.'}
+  const invite=location.hash.match(/^#join=([A-Za-z0-9_-]{32})$/)?.[1]
+  if(data){
+   await enterAccount(data)
+   if(invite)show('Family invitation','<p>Sign out to join with a new account. Your current household stays separate.</p>'+btn('Sign out and join','joinAfterLogout()'))
+  }else if(invite){
+   history.replaceState(null,'','/')
+   authScreen('join')
+   $('access').elements.code.value=invite
+  }else authScreen()
+ }catch{
+  authScreen()
+  $('authError').dataset.offline='true'
+  $('authError').textContent='Cannot reach your household. Reconnect or explore the local demo.'
+ }
 }
+let checking=false
 async function refreshAccount(){
- if(!me||saving||document.hidden||document.querySelector('.voicePanel'))return
+ if(checking||!me||saving||document.hidden||document.querySelector('.voicePanel'))return
  try{
-  const before=accountData,data=await api('current')
+  checking=true
+  const before=accountData,data=await api('current',{version:before.version})
+  if(data?.unchanged)return
   if(!data||data.id!==me.id)return location.reload()
   if(!saving&&before===accountData&&data.version!==before.version&&(!modal.open||data.people.find(x=>x.id===data.id).role!==me.role)){
    modal.close();adopt(data);render()
   }
- }catch{}
+ }catch{}finally{checking=false}
 }
 setInterval(refreshAccount,location.hostname.endsWith('.vercel.app')?45000:7000)
 window.addEventListener('focus',refreshAccount)
+async function joinAfterLogout(){
+ await api('logout')
+ location.reload()
+}
 async function signOut(){
  if(saving)return
  try{if(me)await api('logout');location.replace('/')}catch{alert('Could not sign out. Reconnect and try again.')}
@@ -137,10 +160,12 @@ function inviteForm(){
 async function createInvite(){
  try{
   const {code}=await api('invite',{role:$('accessRole').value})
-  show('Invite ready','<p>Valid once for 24 hours.</p><input readonly id="inviteCode" value="'+code+'">'+btn('Copy code','copyInvite()','copy'))
+  show('Invite ready','<p>Valid once for 24 hours.</p><input readonly id="inviteCode" value="'+code+'">'+btn('Copy code','copyInvite(this,false)','copy')+btn('Copy invite link','copyInvite(this,true)','link','primary')+'<small>Share privately. Anyone with the link can use this invitation once.</small>')
  }catch(e){alert(e.message)}
 }
-async function copyInvite(){
- $('inviteCode').select()
- try{await navigator.clipboard.writeText($('inviteCode').value);modal.querySelector('button:last-child').textContent='Copied'}catch{}
+async function copyInvite(button,link){
+ const code=$('inviteCode').value
+ const value=link?location.origin+'/#join='+code:code
+ try{await navigator.clipboard.writeText(value);button.textContent='Copied'}
+ catch{prompt('Copy this invitation',value)}
 }

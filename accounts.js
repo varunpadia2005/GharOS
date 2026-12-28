@@ -5,15 +5,26 @@ const {randomBytes,createHash,scrypt,timingSafeEqual}=require('node:crypto')
 const derive=require('node:util').promisify(scrypt)
 const attempts=new Map()
 function openAccounts(file,calendarOffset=null){
-const db=new DatabaseSync(file)
-db.exec(`
+const pg=typeof file.query==="function"
+const db=pg?null:new DatabaseSync(file)
+db?.exec(`
 CREATE TABLE IF NOT EXISTS homes(id INTEGER PRIMARY KEY, name TEXT, version INTEGER DEFAULT 1, data TEXT);
 CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY AUTOINCREMENT, handle TEXT UNIQUE, name TEXT, lang TEXT, avatar TEXT, home INTEGER REFERENCES homes, role TEXT, salt TEXT, pass BLOB);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, person INTEGER REFERENCES people ON DELETE CASCADE, expires INTEGER);
 CREATE TABLE IF NOT EXISTS invites(token TEXT PRIMARY KEY, home INTEGER REFERENCES homes, role TEXT, expires INTEGER);
 `)
-const one=(sql,...args)=>db.prepare(sql).get(...args)
-const run=(sql,...args)=>db.prepare(sql).run(...args)
+const query=(sql,args)=>{
+ let i=0
+ return file.query(sql.replace(/\?/g,()=>'$'+(++i)),args)
+}
+const all=async(sql,...args)=>pg?(await query(sql,args)).rows:db.prepare(sql).all(...args)
+const one=async(sql,...args)=>pg?(await query(sql,args)).rows[0]:db.prepare(sql).get(...args)
+async function run(sql,...args){
+ if(!pg)return db.prepare(sql).run(...args)
+ const insert=/^INSERT INTO (homes|people)\(/.test(sql)
+ const result=await query(sql+(insert?' RETURNING id':''),args)
+ return {lastInsertRowid:result.rows[0]?.id}
+}
 const token=()=>randomBytes(24).toString('base64url')
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const key=(pass,salt)=>derive(pass,salt,64,{N:32768,r:8,p:3,maxmem:67108864})
@@ -22,27 +33,27 @@ const str=(x,max=48)=>typeof x==='string'&&x.trim()&&x.length<=max
 const money=x=>Number.isSafeInteger(x)&&x>=0&&x<=1e9
 const day=()=>Math.floor((Date.now()+(calendarOffset??-new Date().getTimezoneOffset())*60000)/86400000)
 const cookie=req=>hash(req.headers.cookie?.match(/(?:^|; *)ghar_session=([\w-]+)/)?.[1]||'')
-function current(req){
+async function current(req){
  return one('SELECT p.* FROM sessions s JOIN people p ON s.person=p.id WHERE token=? AND expires>?',cookie(req),Date.now())
 }
-function session(req,res,id){
+async function session(req,res,id){
  const value=token()
- run('DELETE FROM sessions WHERE token=? OR expires<=?',cookie(req),Date.now())
- if(id)run('INSERT INTO sessions VALUES(?,?,?)',hash(value),id,Date.now()+43200000)
+ await run('DELETE FROM sessions WHERE token=? OR expires<=?',cookie(req),Date.now())
+ if(id)await run('INSERT INTO sessions VALUES(?,?,?)',hash(value),id,Date.now()+43200000)
  res.setHeader('Set-Cookie','ghar_session='+(id?value:'')+'; HttpOnly; SameSite=Strict; Path=/; Max-Age='+(id?43200:0))
 }
-function snapshot(person){
- const home=one('SELECT * FROM homes WHERE id=?',person.home)
- const people=db.prepare('SELECT id,name,role,lang,avatar FROM people WHERE home=? ORDER BY id').all(person.home)
- return {calendarOffset,id:person.id,handle:person.handle,home:home.name,version:home.version,people,state:JSON.parse(home.data)}
+async function snapshot(person){
+ const home=await one('SELECT * FROM homes WHERE id=?',person.home)
+ const people=await all('SELECT id,name,role,lang,avatar FROM people WHERE home=? ORDER BY id',person.home)
+ return {features:{voice:!!process.env.SARVAM_API_KEY?.trim(),vision:!!process.env.OPENAI_API_KEY},calendarOffset,id:person.id,handle:person.handle,home:home.name,version:home.version,people,state:JSON.parse(home.data)}
 }
 function newHome(sample){
  const base={balance:0,end:day()+30,bills:0,travel:0,reserve:0,minimum:0,stock:[],log:[],rescued:0,saved:0}
  if(sample)Object.assign(base,{balance:2500,end:day()+12,bills:300,travel:500,reserve:300,minimum:100,stock:[{name:'Paneer',q:'200 g',end:day()+1},{name:'Bread',q:'6 slices',end:day()+2},{name:'Tomatoes',q:'500 g',end:day()+2}]})
  return JSON.stringify(base)
 }
-function update(person,b){
- const home=one('SELECT * FROM homes WHERE id=?',person.home)
+async function update(person,b){
+ const home=await one('SELECT * FROM homes WHERE id=?',person.home)
  check(person.role!=='Viewer',403,'Viewers cannot change household data.')
  check(home.version===b.version,409,'The household changed. Latest data loaded. Please retry.')
  const data=JSON.parse(home.data)
@@ -75,7 +86,7 @@ function update(person,b){
   const category=str(b.category,40)?b.category:'Other'
   data.log.unshift({id:token(),category,kind:b.meal?'meal':b.kind==='inventory'?'inventory':'expense',meal:!!b.meal,saving:b.meal?b.saving:0,byId:person.id,by:person.name,name:b.name,cost:b.cost,date:new Date().toLocaleDateString('en-IN',calendarOffset===330?{timeZone:'Asia/Kolkata'}:{}),at:Date.now(),quick:b.quick===true&&!b.meal})
  }
- run('UPDATE homes SET data=?,version=version+1 WHERE id=?',JSON.stringify(data),person.home)
+ await run('UPDATE homes SET data=?,version=version+1 WHERE id=?',JSON.stringify(data),person.home)
 }
 async function account(req,res){
  res.setHeader('Content-Type','application/json')
@@ -87,9 +98,13 @@ async function account(req,res){
   req.setEncoding('utf8')
   for await(const chunk of req){raw+=chunk;check(raw.length<900000,413)}
   const b=JSON.parse(raw),a=b.action
-  const me=current(req)
-  if(a==='current')return send(me?snapshot(me):null)
-  if(a==='logout'){session(req,res,null);return send(null)}
+  const me=await current(req)
+  if(a==='current'){
+   if(!me)return send(null)
+   if(b.id===me.id&&b.version===(await one('SELECT version FROM homes WHERE id=?',me.home)).version)return send({unchanged:true})
+   return send(await snapshot(me))
+  }
+  if(a==='logout'){await session(req,res,null);return send(null)}
   if(['login','create','join','password'].includes(a)){
    const handle=String(b.handle||me?.handle||'').trim().toLowerCase()
    check(/^[a-z0-9._-]{3,32}$/.test(handle),400,'Use 3–32 letters, digits, dots, underscores or hyphens for your username.')
@@ -99,71 +114,71 @@ async function account(req,res){
    const rate=attempts.get(handle)||{count:0,end:now+600000}
    attempts.set(handle,rate)
    check(++rate.count<=10,429,'Too many attempts. Try again in 10 minutes.')
-   const found=one('SELECT * FROM people WHERE handle=?',handle)
+   const found=await one('SELECT * FROM people WHERE handle=?',handle)
    if(a==='login'||a==='password'){
     const proof=await key(a==='login'?b.password:String(b.old||''),found?.salt||token())
-    check(found&&timingSafeEqual(found.pass,proof)&&one('SELECT id FROM people WHERE id=? AND salt=?',found.id,found.salt),401,'Incorrect username or password.')
+    check(found&&timingSafeEqual(found.pass,proof)&&await one('SELECT id FROM people WHERE id=? AND salt=?',found.id,found.salt),401,'Incorrect username or password.')
     if(a==='password'){
      check(me?.id===found.id,403)
      const salt=token(),pass=await key(b.password,salt)
-     check(current(req)?.id===me.id,401)
-     run('UPDATE people SET salt=?,pass=? WHERE id=?',salt,pass,me.id)
-     run('DELETE FROM sessions WHERE person=?',me.id)
+     check((await current(req))?.id===me.id,401)
+     await run('UPDATE people SET salt=?,pass=? WHERE id=?',salt,pass,me.id)
+     await run('DELETE FROM sessions WHERE person=?',me.id)
     }
     attempts.delete(handle)
-    session(req,res,found.id)
-    return send(snapshot(found))
+    await session(req,res,found.id)
+    return send(await snapshot(found))
    }
    check(str(b.name)&&['en','hi','bn'].includes(b.lang))
    const salt=token(),pass=await key(b.password,salt)
-   check(!one('SELECT id FROM people WHERE handle=?',handle),409,'That username is already taken.')
+   check(!await one('SELECT id FROM people WHERE handle=?',handle),409,'That username is already taken.')
    let home,role='Owner'
-   db.exec('BEGIN IMMEDIATE')
+   db?.exec('BEGIN IMMEDIATE')
    let id
    try{
     if(a==='join'){
-     const invite=one('SELECT * FROM invites WHERE token=? AND expires>?',hash(String(b.code).trim()),Date.now())
+     const invite=await one('SELECT * FROM invites WHERE token=? AND expires>?',hash(String(b.code).trim()),Date.now())
      check(invite,400,'This invite is invalid, expired or already used.')
      home=invite.home;role=invite.role
-     run('DELETE FROM invites WHERE token=?',invite.token)
-     run('UPDATE homes SET version=version+1 WHERE id=?',home)
+     await run('DELETE FROM invites WHERE token=?',invite.token)
+     await run('UPDATE homes SET version=version+1 WHERE id=?',home)
     }else{
      check(str(b.home))
-     home=run('INSERT INTO homes(name,data) VALUES(?,?)',b.home.trim(),newHome(b.sample===true)).lastInsertRowid
+     home=(await run('INSERT INTO homes(name,data) VALUES(?,?)',b.home.trim(),newHome(b.sample===true))).lastInsertRowid
     }
-    id=run('INSERT INTO people(handle,name,lang,avatar,home,role,salt,pass) VALUES(?,?,?,?,?,?,?,?)',handle,b.name.trim(),b.lang,'🌿',home,role,salt,pass).lastInsertRowid
-    db.exec('COMMIT')
-   }catch(e){db.exec('ROLLBACK');throw e}
-   session(req,res,id)
-   return send(snapshot({id,handle,home}))
+    id=(await run('INSERT INTO people(handle,name,lang,avatar,home,role,salt,pass) VALUES(?,?,?,?,?,?,?,?)',handle,b.name.trim(),b.lang,'🌿',home,role,salt,pass)).lastInsertRowid
+    db?.exec('COMMIT')
+   }catch(e){db?.exec('ROLLBACK');throw e}
+   await session(req,res,id)
+   return send(await snapshot({id,handle,home}))
   }
   check(me&&b.id===me.id,401,'Please sign in again.')
-  if(['budget','entry','undo',...operations].includes(a))update(me,b)
+  if(['budget','entry','undo',...operations].includes(a))await update(me,b)
   else if(a==='profile'){
    check(str(b.name)&&['en','hi','bn'].includes(b.lang)&&['🌿','🌻','🪷','🐯','🦚','🌙','☀️','🦋'].includes(b.avatar))
-   run('UPDATE people SET name=?,lang=?,avatar=? WHERE id=?',b.name.trim(),b.lang,b.avatar,me.id)
-   run('UPDATE homes SET version=version+1 WHERE id=?',me.home)
+   await run('UPDATE people SET name=?,lang=?,avatar=? WHERE id=?',b.name.trim(),b.lang,b.avatar,me.id)
+   await run('UPDATE homes SET version=version+1 WHERE id=?',me.home)
   }else{
    check(me.role==='Owner',403,'Owner access required.')
    if(a==='invite'){
     check(['Member','Viewer'].includes(b.role))
     const code=token()
-    run('INSERT INTO invites VALUES(?,?,?,?)',hash(code),me.home,b.role,Date.now()+86400000)
+    await run('INSERT INTO invites VALUES(?,?,?,?)',hash(code),me.home,b.role,Date.now()+86400000)
     return send({code})
-   }else if(a==='revoke')run('DELETE FROM invites WHERE home=?',me.home)
+   }else if(a==='revoke')await run('DELETE FROM invites WHERE home=?',me.home)
    else{
-    check(one("SELECT id FROM people WHERE home=? AND id=? AND role!='Owner'",me.home,b.target),403)
-    if(a==='remove')run('DELETE FROM people WHERE id=?',b.target)
+    check(await one("SELECT id FROM people WHERE home=? AND id=? AND role!='Owner'",me.home,b.target),403)
+    if(a==='remove')await run('DELETE FROM people WHERE id=?',b.target)
     else{
      check(a==='role'&&['Member','Viewer'].includes(b.role))
-     run('UPDATE people SET role=? WHERE id=?',b.role,b.target)
+     await run('UPDATE people SET role=? WHERE id=?',b.role,b.target)
     }
-    run('UPDATE homes SET version=version+1 WHERE id=?',me.home)
+    await run('UPDATE homes SET version=version+1 WHERE id=?',me.home)
    }
   }
-  send(snapshot(me))
- }catch(e){res.statusCode=e.status||400;send({error:e.status?e.message:'Unable to complete request. Check your details.'})}
+  send(await snapshot(me))
+ }catch(e){if(pg&&!e.status&&!(e instanceof SyntaxError))throw e;res.statusCode=e.status||400;send({error:e.status?e.message:'Unable to complete request. Check your details.'})}
 }
-return {account,current,close:()=>db.close(),changes:()=>one('SELECT total_changes() AS count').count}
+return {account,current,close:()=>db?.close(),changes:()=>db.prepare('SELECT total_changes() AS count').get().count}
 }
 module.exports=openAccounts

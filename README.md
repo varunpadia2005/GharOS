@@ -96,6 +96,22 @@ Tests use simulated microphone transcripts and weather responses. Run npm run bu
 
 The deployed site is https://gharos-psi.vercel.app/. It is a separate installation with no imported local accounts. Use sample household data for this demo. Hosted receipts are processed by the server and are not saved as images. Browser speech may use a browser vendor service. Connected AI is optional and requires server-side project configuration.
 
-The Vercel build generates public/index.html from the browser app. vercel.json maps the account, photo and speech routes to api/gateway.js. The gateway uses a private Blob store connected through BLOB_READ_WRITE_TOKEN and a temporary SQLite snapshot per request. Writes use conditional version checks. On a conflict, refresh and retry. This is small-demo storage, not a multi-tenant database for heavy traffic. For larger deployments migrate to a managed transactional database. Local node server.js still uses the local SQLite database.
+The Vercel build generates public/index.html from the browser app. vercel.json maps the account, photo and speech routes to api/gateway.js. The legacy gateway stores SQLite in a private Blob. Configure PostgreSQL using the migration steps below. Never point a preview deployment at production storage.
+
+## Install on a phone
+
+Open the HTTPS deployment in Chrome on Android and select Install GharOS on the sign-in screen or under More. On iPhone use Safari, Share, Add to Home Screen. A local preview works at localhost on the same computer. A phone requires an HTTPS origin. Once the worker finishes installing, the local demo opens offline. Shared accounts, household changes and connected voice require a connection. The worker caches only public app files.
+
+## Managed PostgreSQL cutover
+
+Use Node 24. The migration reads credentials only from the process environment. Use a trusted secret manager to supply them to the migration process. Never put them in source, shell history, build output or browser code.
+
+1. Prepare a dedicated managed PostgreSQL database with TLS, backups and a role allowed to create the gharos schema. Use a separate test database to rehearse. For an empty test database only, run `npm run migrate -- --empty`. For an offline SQLite copy use `npm run migrate -- --sqlite path/to/copy.sqlite`. Run only one mode per destination.
+2. Before moving live data, deploy this version with `GHAROS_MAINTENANCE=1` and block old deployment URLs that can still write. Wait for in-flight requests to finish. Keep a private backup of the Blob. Do not run the import during builds.
+3. Supply the private source `BLOB_READ_WRITE_TOKEN` and destination direct `DATABASE_URL` to the trusted migration process. Run `npm run migrate -- --blob`. It reads households-v1.sqlite, checks SQLite integrity, imports all four tables, checks counts and restores ID sequences in one transaction. The destination schema must not exist. A repeated import refuses to overwrite data. If the connection drops during commit, inspect the destination before retrying.
+4. Compare the reported totals to the source. Test sign-in, family roles and balances privately before reopening writes. Set the pooled TLS `DATABASE_URL` (or `POSTGRES_URL`) and `GHAROS_STORAGE=postgres` for production. The flag prevents fallback to Blob if credentials disappear. Remove maintenance mode and redeploy. Remove the legacy Blob credential from runtime after verification. Keep backups private.
+5. Before new writes, rollback can restore the original Blob deployment. After PostgreSQL receives changes, freeze writes and recover PostgreSQL or reconcile changes first. Never silently switch to an outdated snapshot.
+
+Local `node server.js` uses SQLite by default and PostgreSQL if the process has a database URL. The test suite uses temporary sample accounts and embedded PostgreSQL. It does not certify a hosted provider, network or production connection.
 
 Vercel is connected to this GitHub repository. Pushes to `main` trigger production builds for [gharos-psi.vercel.app](https://gharos-psi.vercel.app/). Do not upload a local database, .env or working directory archives.

@@ -5,6 +5,9 @@ const {Readable}=require('node:stream')
 const {get,put,head,BlobNotFoundError,BlobPreconditionFailedError}=require('@vercel/blob')
 const openAccounts=require('../accounts')
 const storagePath='households-v1.sqlite'
+// Keep one bounded, read-only snapshot per warm instance. Always validate
+// against private storage first, including for sign-outs and revoked sessions.
+let cached=null
 const limits=new Map()
 function limit(ip){
  const now=Date.now()
@@ -23,7 +26,7 @@ async function handle(req,res){
  if(limit(req.headers['x-real-ip']||req.headers['x-forwarded-for']||'unknown'))return fail(429,'Please slow down and try again shortly.')
  if(op!=='voice/config'&&req.method!=='POST')return fail(405,'Use POST.')
  if(op==='account'&&req.headers['x-gharos']!=='account')return fail(403,'Invalid account request.')
- if(!process.env.BLOB_READ_WRITE_TOKEN)return fail(503,'Private storage is not connected.')
+ if(process.env.GHAROS_MAINTENANCE==='1')return fail(503,'Upgrading household storage. Please try again shortly.')
  if(!req.headers.cookie?.includes('ghar_session=')&&op!=='account')return fail(401,'Sign in first.')
  const chunks=[]
  for await(const chunk of req)chunks.push(Buffer.from(chunk))
@@ -31,24 +34,31 @@ async function handle(req,res){
  if(!raw.length&&req.body)raw=Buffer.from(typeof req.body==='string'||Buffer.isBuffer(req.body)?req.body:JSON.stringify(req.body))
  const request=Object.assign(Readable.from([raw]),{headers:req.headers,method:req.method,url:'/'+op})
  if(op==='account'&&!req.headers.cookie?.includes('ghar_session=')&&JSON.parse(raw).action==='current')return res.end('null')
+ if(process.env.DATABASE_URL||process.env.POSTGRES_URL)return require('../postgres').serve(request,res,op)
+ if(process.env.GHAROS_STORAGE==='postgres'||!process.env.BLOB_READ_WRITE_TOKEN)return fail(503,'Private storage is not connected.')
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ghar-'))
  const file=path.join(dir,'accounts.sqlite')
  let auth
  try{
   req.phase='read'
   const meta=await head(storagePath).catch(e=>{if(e instanceof BlobNotFoundError)return null;throw e})
-  const blob=meta?await get(storagePath,{access:'private',useCache:false}):null
-  if(meta&&!blob)throw Error('Storage temporarily unavailable')
-  if(blob){
-   req.phase='etag'
+  if(meta){
    if(!meta.etag)throw Error('Missing storage version')
-   req.phase='download'
-   fs.writeFileSync(file,Buffer.from(await new Response(blob.stream).arrayBuffer()),{mode:0o600})
+   let bytes=cached?.version===meta.etag?cached.bytes:null
+   if(!bytes){
+    req.phase='download'
+    const blob=await get(storagePath,{access:'private',useCache:false})
+    if(!blob)throw Error('Storage temporarily unavailable')
+    bytes=Buffer.from(await new Response(blob.stream).arrayBuffer())
+    const version=blob.blob.etag?.replace(/^"|"$/g,'')
+    if(version===meta.etag.replace(/^"|"$/g,'')&&bytes.length<=4194304)cached={version:meta.etag,bytes}
+   }
+   fs.writeFileSync(file,bytes,{mode:0o600})
   }
   req.phase='sqlite'
   auth=openAccounts(file,330) // Household calendar uses Indian Standard Time on Vercel.
   if(op!=='account'){
-   if(!auth.current(request))return fail(401,'Please sign in again.')
+   if(!await auth.current(request))return fail(401,'Please sign in again.')
    if(op==='parse')return await require('../parse')(request,res)
    return await require('../sarvam')(request,res)
   }
@@ -61,8 +71,10 @@ async function handle(req,res){
   auth=null
   if(changed&&capture.statusCode===200){
    req.phase='write'
-   await put(storagePath,fs.readFileSync(file),{access:'private',addRandomSuffix:false,
-    allowOverwrite:!!blob,...(blob?{ifMatch:meta.etag}:{})})
+   const bytes=fs.readFileSync(file)
+   const written=await put(storagePath,bytes,{access:'private',addRandomSuffix:false,
+    allowOverwrite:!!meta,...(meta?{ifMatch:meta.etag}:{})})
+   cached=bytes.length<=4194304?{version:written.etag,bytes}:null
   }
   if(cookie&&capture.statusCode===200)res.setHeader('Set-Cookie',cookie+'; Secure')
   res.statusCode=capture.statusCode
@@ -76,7 +88,7 @@ async function handle(req,res){
 module.exports=async(req,res)=>{
  try{await handle(req,res)}catch(err){
   const conflict=err instanceof BlobPreconditionFailedError||err.name==='BlobAlreadyExistsError'
-  console.error('Request failed',req.phase,err.constructor.name,err.code||'',String(err.message).replace(/[A-Za-z0-9_-]{18,}/g,'[redacted]').slice(0,130))
+  console.error('Request failed',req.phase,err.constructor.name,err.code||'')
   if(!res.headersSent){res.statusCode=conflict?409:503;res.end(JSON.stringify({error:conflict?'Data changed. Refresh and retry.':'Service unavailable. Please retry.'}))}
  }
 }
