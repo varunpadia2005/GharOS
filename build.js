@@ -11,6 +11,8 @@ const assets = {
   '/household.js':'household.js',
   '/workspace.js':'workspace.js',
   '/install.js':'install.js',
+  '/insights.js':'insights.js',
+  '/hackathon.js':'hackathon.js',
   '/app.js':'app.js'
 }
 // Bundle just the Lucide icons referenced by the application.

@@ -1,5 +1,5 @@
 const routes=['/','/inventory','/expenses','/plan','/rescue','/family','/shopping']
-const categories=['Groceries','Food','Travel','Bills','Health','Home','Other']
+const categories=['Groceries','Food','Travel','Bills','Health','Home','Rent','Fuel','Shopping','Entertainment','Education','Subscriptions','Other']
 const routeIndex=()=>Math.max(0,routes.indexOf(location.pathname))
 function navigate(n,historyEntry=true){
  page=n
@@ -20,7 +20,7 @@ function operate(op){
  }
  try{
   householdOperation(s,{name:user,role:'Owner'},op,crypto.randomUUID())
-  save()
+  return save()
  }catch(e){alert(e.message)}
 }
 function shoppingView(){
@@ -115,11 +115,7 @@ function ingredientMatch(k,name){
 }
 
 function previewPurchase(price){
- const available=free-price
- const allowance=days?Math.floor(Math.max(0,available)/days):0
- const gap=Math.max(0,s.minimum*days-available)
- const previousGap=Math.max(0,s.minimum*days-free)
- return {available,allowance,gap,addedGap:gap-previousGap}
+ return purchaseProjection(free,days,s.minimum,price)
 }
 function affordability(price=0){
  if(!days){
@@ -165,16 +161,21 @@ function setPrice(value,replace=true){
     <progress max="${Math.max(free,1)}" value="${Math.max(available,0)}"></progress>
     <b>${message}</b></section>`
 }
-function voicePurchase(text){
+async function voicePurchase(text){
  const query=text.replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534))).replace(/(\d),(?=\d)/g,'$1').replace(/(\d),(?=\d)/g,'$1')
- if(!/afford|can i (buy|spend)|what if|खरीद|खर्च कर|ले लूं|ले लूँ| কিন|কিনতে|খরচ কর/i.test(query))return false
+ if(!/afford|kharid|can i (buy|spend)|what if|खरीद|खर्च कर|ले लूं|ले लूँ| কিন|কিনতে|খরচ কর/i.test(query))return false
  const amounts=query.match(/\d+/g)
  if(!days||amounts?.length!==1||+amounts[0]>1e9||/\d\.\d/.test(query)){
   $('status').textContent=days?'Ask about one price in whole rupees.':'Set your next payday first.'
   return true
  }
  const price=Number(amounts[0])
- const {allowance,gap}=previewPurchase(price)
+ const status=$('status')
+ let projection
+ try{projection=me?await api('projection',{price,version:accountData.version}):previewPurchase(price)}
+ catch(e){status.textContent=e.message;return true}
+ if(!status.isConnected||!modal.open)return true
+ const {allowance,gap}=projection
  affordability(price)
  speakReply(phrase(
   'After spending '+price+' rupees, your daily budget would be '+allowance+' rupees.'+(gap?' Your essentials would be short by '+gap+' rupees.':''),

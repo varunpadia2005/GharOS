@@ -3,7 +3,7 @@ const provider=()=>sarvamEnabled?'Sarvam AI':'Browser voice'
 const phrase=(en,hi,bn)=>({en,hi,bn})[lang]
 function voiceInfo(){
   return sarvamEnabled?
-    '<div class="foot">Sarvam AI · Saaras v4 → Bulbul v3 · '+lang+'-IN</div><p>Audio and replies are sent to Sarvam. Tap Speak now, then Stop & send. Try “आज का बजट कितना है?”</p>':
+    '<div class="foot">Sarvam AI · Saaras · Ghar AI · Bulbul · '+lang+'-IN</div><p>Audio, typed requests and translated reports are sent to Sarvam. Tap Speak now, then Stop & send. Try “आज का बजट कितना है?”</p>':
     '<div class="foot">Browser voice · For Sarvam, run Start-GharOS.cmd with your API key and open the local dashboard.</div>'
 }
 function stopReply(){

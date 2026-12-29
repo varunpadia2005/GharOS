@@ -32,9 +32,9 @@ const budget=budgetCard(values,colors,sum)
 const log=(page===5?s.log:s.log.slice(0,5)).map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b><small>'+esc(x.by)+' · '+esc(x.date)+'</small>','<b>'+cash(x.cost)+'</b>')+'</div>').join('')||'<p>New household entries will appear here.</p>'
 const card=(t,b)=>'<section class="card" style="margin-top:20px"><h2>'+t+'</h2>'+b+'</section>'
 let body=''
-if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><div class="line"><h2>Quick actions</h2>${btn('Can I afford it?','affordability()','calculator','tryPrice')}</div>${actions}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
+if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><div class="line"><h2>Quick actions</h2>${btn('Can I afford it?','affordability()','calculator','tryPrice')}</div>${actions}${savingsHub()}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
 if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus')+stock(true))+shoppingView()
-if(page===2)body=actions+ledgerView()
+if(page===2)body=actions+savingsHub()+ledgerView()
 if(page===6)body=shoppingView()
 if(page===3)body=card('PocketPilot · '+days+' days',btn('Adjust budget','settings()','sliders-horizontal')+'<p>'+ (warning||'Your daily essentials target is covered.')+'</p><p>After bills, travel and emergency funds, '+cash(free)+' remains for '+s.members.length+' people. Daily household target is '+cash(s.minimum)+'.</p>')+card('Daily plan',Array.from({length:days},(_,i)=>'<div class="entry">'+line('<b>Day '+(i+1)+'</b><p>'+esc(planMeal(i))+'</p>',cash(daily+(i>=days-free%days?1:0)))+'</div>').join(''))
 if(page===4)body=card('Cook from your pantry',btn(visionEnabled?'Scan fridge':'Add from photo','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+(meals().length?'':'<p class="foot">No complete recipes yet. Try bread with paneer or tomatoes, or rice with dal.</p>')+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
@@ -57,7 +57,7 @@ $('period').max=365
 function resetDemo(){if(confirm('Replace all local household data with the sample family?')){s=initial();user=sessionStorage.person=s.members[0];save()}}
 function applyBudget(e){e.preventDefault();s.balance=+$('money').value;s.end=today()+Number($('period').value);for(let k of ['bills','travel','reserve','minimum'])s[k]=+$(k).value;save('budget')}
 function alertsView(){show('Household alerts','<p>'+esc(s.stock.filter(x=>x.end&&x.end<=today()+2).map(x=>x.name+(x.end<today()?' (past date)':'')).join(', ')||'No expiry alerts')+'</p>'+btn('Check inventory','go(1)'))}
-function logItem(name,cost=0,kind='expense',category='Groceries'){s.log.unshift({id:crypto.randomUUID(),name,cost,kind,category,meal:kind==='meal',by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
+function logItem(name,cost=0,kind='expense',category='Groceries'){s.log.unshift({id:crypto.randomUUID(),at:Date.now(),name,cost,kind,category,meal:kind==='meal',by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
 function switchUser(i){user=sessionStorage.person=s.members[i];render()}
 function addMember(e){e.preventDefault();let m=$('member').value.trim();if(m&&!s.members.includes(m)){s.members.push(m);save()}}
 function edit(i){
@@ -71,7 +71,7 @@ function entry(mode){
 if(viewer())return
 const upload=!me?'Use a photo as a reference · Sign in on localhost for receipt scanning':mode===2?'Read an English receipt locally':visionEnabled?'Send a fridge photo to OpenAI for recognition':'Use a fridge photo as a reference · Enter visible ingredients below'
 
-show(['Add expense','Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly. You can undo it. Multi-item entries open for review.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>'+upload+'<input id="photo" type="file" accept="image/*" onchange="readPhoto(this,'+mode+')"></label><img id="reference" alt="Selected photo" hidden>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount','')+categoryField('Groceries'))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
+show(['Add expense','Ghar AI · Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly, or “petrol 500 and lunch 250” to review both. Ask about spending, bills or pantry expiry.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>'+upload+'<input id="photo" type="file" accept="image/*" onchange="readPhoto(this,'+mode+')"></label><img id="reference" alt="Selected photo" hidden>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount','')+categoryField('Groceries'))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
 $('purchase').onsubmit=async e=>{
 e.preventDefault()
 let added=$('items').value.split('\n').map(row=>row.split(',').map(v=>v.trim())).filter(a=>a[0]).map(([name,q])=>({name,q:q||'Check quantity'}))
@@ -94,8 +94,8 @@ try{await parseInput(photo,mode===3)}finally{el.disabled=false}}catch{$('status'
 async function parseInput(image,fridge){
 const status=$('status'),input=$('speech')?.value
 if(!image&&!input?.trim())return status.textContent='Speak or type a purchase first.'
-if(input&&!image&&(voicePurchase(input)||answerVoice(input)))return
-if(input&&!image&&await quickExpense(input))return
+if(input&&!image&&await handleMoney(input))return
+
 status.textContent='Reading…'
 try{
 let data=!me?{error:"Photo recognition requires the local server and an API key."}:await (await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,image,fridge})})).json()
@@ -138,7 +138,7 @@ let meal=meals()[i]
 show(meal[0],potScene(meal)+'<form id="cook">'+field('Order you would have placed (₹)','order',320)+field('Extra ingredients purchased (₹)','extra',0) +mealStock(meal)+'<p id="estimate"></p><p>Excludes groceries already paid for. Confirm only after cooking. Extra cost will be logged.</p><button class="primary">Confirm meal and savings</button></form>')
 const estimate=()=>Math.max(0,$('order').value-$('extra').value)
 animateMeal();$('cook').oninput=()=>{$('estimate').textContent=cash(estimate())+' estimated avoided spending'};$('cook').oninput()
-$('cook').onsubmit=e=>{e.preventDefault();updateMealStock();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value,'meal','Food');page=1;save('entry',{meal:true,saving:estimate()})}
+$('cook').onsubmit=e=>{e.preventDefault();updateMealStock();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value,'meal','Food');s.log[0].saving=estimate();page=1;save('entry',{meal:true,saving:estimate()})}
 }
 window.onstorage=e=>{if(!me&&e.key==='ghar'&&e.newValue&&!document.body.classList.contains('gate')){s=JSON.parse(e.newValue);modal.close();render()}}
 boot()

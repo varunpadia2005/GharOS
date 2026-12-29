@@ -26,7 +26,7 @@ async function quickExpense(input){
   if(!match||!+match[2])return false
   const name=match[1].trim(),cost=+match[2]
   if(!name||/\b(?:kg|litre|gram|kilo|and)\b/i.test(name))return false
-  logItem(name,cost,'expense',$('category')?.value||'Groceries')
+  logItem(name,cost,'expense',guessCategory(name))
   page=0
   if(!await save('entry',{quick:true}))return true
   const record=s.log[0]

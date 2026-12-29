@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#126349"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png"><title>GharOS v2 · Household dashboard</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#126349"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png"><title>GharOS v3 · Household dashboard</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#192f29;background:#f7f8f4;font:15px "Segoe UI",sans-serif;--g:#126349;--line:#e4e8df}button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:11px;padding:11px}button{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;border:0;background:transparent}button:hover{filter:brightness(.96);background-color:#eff4ee}svg{width:20px;height:20px;stroke-width:1.8;flex-shrink:0}aside{position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--line);width:222px;padding:30px 18px;display:flex;flex-direction:column;gap:6px}aside button{padding:14px 16px;color:#52615c;gap:14px}.active{background:#e2f2e8;color:var(--g)}.brand{display:flex;align-items:center;font-size:27px;font-weight:750;letter-spacing:-1px;margin:0 12px 39px;gap:10px}.brand span{color:#23855d}.brand svg,.primary{background:var(--g);color:white}.brand svg{width:39px;height:39px;border-radius:13px;padding:7px}.primary{padding:13px 19px}.primary:hover{background:#10563e}main{margin-left:222px;padding:30px 4vw 60px;max-width:1500px}.row,header,.line{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.5px}p,small{color:#697870;line-height:1.55}p{margin-top:5px}small{font-size:13px}.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:var(--g)}.hero{margin:26px 0;background:#e0f1e2;background-size:auto 100%;border-radius:24px;padding:30px 33px;min-height:239px}.hero h2{font-size:26px;margin:13px 0 6px}.hero p{max-width:55%;color:#3e594c;font-size:16px}.hero button{margin-top:20px}.actions,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:17px 0 28px}.grid{grid-template-columns:1fr 1fr;gap:22px}.card,.actions button{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 2px 4px #16372504}.actions button{padding:18px 14px;gap:12px;text-align:left;border-radius:16px}.badge{background:#def3e7;color:#137052;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;flex-shrink:0;font-size:24px}.badge svg{width:23px;height:23px}.link{color:var(--g);font-size:14px;padding:6px}.entry{padding:14px 0;border-bottom:1px solid #edf0eb}.entry:last-child{border:0}.entry small{display:block;margin-top:3px}.pill{background:#fff0dc;color:#935719;font-size:12px;border-radius:30px;padding:6px 10px;font-weight:600}.ring{width:150px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.ring div{background:white;border-radius:50%;width:75%;aspect-ratio:1;display:grid;place-content:center;text-align:center}.ring b{font-size:24px}.legend{flex:1}.legend .line{margin:12px 0;font-size:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:8px}.budget{gap:8%;margin:25px 0}.foot{padding:13px;border-radius:11px;background:#f1f7ef;font-size:14px}dialog{border:0;border-radius:22px;padding:26px;width:min(500px,94vw);color:inherit}dialog::backdrop{background:#132e2570}dialog .line{margin-bottom:12px}label{display:block;font-size:14px;margin:14px 0}input,textarea,dialog select{display:block;margin-top:6px;width:100%}textarea{min-height:90px}dialog button{background:#eff5ee;margin-top:7px}dialog p{margin:10px 0}.avatar{border-radius:50%;background:#ffdeb0;color:#774c22;width:40px;height:40px;justify-content:center}.bottom{margin-top:auto}
 @media(max-width:1150px){aside{width:185px;padding:24px 9px}main{margin-left:185px;padding:25px}.hero{background-size:42% auto}.actions{gap:8px}.actions button{font-size:14px;padding:12px 8px}.budget{gap:12px}.ring{width:120px}.card{padding:16px}}
@@ -189,6 +189,29 @@ dialog{max-height:90dvh;overflow-y:auto}
 .signin .installApp{margin-top:14px}
 .offlineStatus{position:fixed;z-index:99;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);background:#74451b;color:white;border-radius:0 0 14px 14px;font-size:13px;text-align:center;padding:7px 14px;width:max-content;max-width:100%;pointer-events:none}
 @media(max-width:940px){body{padding-top:env(safe-area-inset-top)}input,textarea,select{font-size:16px}}
+.pulseHub{margin:0 0 22px;overflow-wrap:anywhere}
+.pulseHub .link{font-size:13px;text-align:left}
+.metrics,.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.metrics strong,.targets small{display:block}
+.metrics strong{font-size:clamp(17px,2vw,24px);letter-spacing:-.6px}
+.metrics div:last-child strong{color:#986317}
+.metrics div:nth-child(2) strong{color:var(--g)}
+.advice{background:#eff6ee;border-radius:16px;padding:16px;margin-top:16px;gap:18px}
+.advice p{font-size:14px;color:#40594e}
+.advice .link{padding:6px 0}
+.score{flex:none;width:84px;height:84px;padding:7px;border-radius:50%;background:conic-gradient(var(--g) var(--points),#d3e4d6 0)}
+.score b{display:grid;place-content:center;width:100%;height:100%;background:white;border-radius:50%;font-size:23px}
+.score small{font-size:11px}
+.targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.targets button{border:1px solid var(--line);text-align:left;align-items:flex-start;min-height:60px}
+.targets span{min-width:0}
+.targets .nearDue{background:#fff3de;color:#854700}
+dialog progress{width:100%;height:9px;display:block;margin:9px 0;accent-color:var(--g)}
+dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#batchForm fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+#batchForm .row>*{min-width:0}
+@media(prefers-reduced-motion:no-preference){.score{animation:scoreIn .55s ease-out}@keyframes scoreIn{from{transform:scale(.8);opacity:.4}}}
+@media(max-width:600px){.pulseHub .line{align-items:start}.pulseHub .line button{max-width:108px;padding:4px}.metrics small{font-size:11px}.advice{padding:12px;gap:10px}.score{width:67px;height:67px;padding:5px}.targets button{display:block;font-size:13px;padding:10px}.targets svg{display:block;margin-bottom:6px}.targets small{font-size:12px;font-weight:400}.advice p{font-size:13px}dialog{padding:18px}dialog button{min-height:44px}dialog audio{max-width:100%}}
 </style><aside id="nav"></aside><main id="root"><section class="card"><h1>GharOS</h1><p>Opening your household…</p><a href="GharOS.html">Open the offline app</a></section></main><dialog id="modal"></dialog><script>/*! ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
@@ -233,7 +256,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  */
-const lucide=(()=>{const shapes={"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"calendar-days":[["path",{"d":"M8 2v3"}],["path",{"d":"M16 2v3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M8 13h.01"}],["path",{"d":"M12 13h.01"}],["path",{"d":"M16 13h.01"}],["path",{"d":"M8 17h.01"}],["path",{"d":"M12 17h.01"}],["path",{"d":"M16 17h.01"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"volume-2":[["path",{"d":"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"}],["path",{"d":"M16 9a5 5 0 0 1 0 6"}],["path",{"d":"M19.364 18.364a9 9 0 0 0 0-12.728"}]],"cooking-pot":[["path",{"d":"M2 12h20"}],["path",{"d":"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"}],["path",{"d":"m4 8 16-4"}],["path",{"d":"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"}]],"shopping-basket":[["path",{"d":"m15 11-1 9"}],["path",{"d":"m19 11-4-7"}],["path",{"d":"M2 11h20"}],["path",{"d":"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"}],["path",{"d":"M4.5 15.5h15"}],["path",{"d":"m5 11 4-7"}],["path",{"d":"m9 11 1 9"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"settings":[["path",{"d":"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"speech":[["path",{"d":"M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.8 5.8 0 0 1 .029 2.758L2 20"}],["path",{"d":"M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"}],["path",{"d":"M17 15a3.5 3.5 0 0 0-.025-4.975"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"leaf":[["path",{"d":"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"}],["path",{"d":"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"}]],"map-pin":[["path",{"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{"cx":"12","cy":"10","r":"3"}]],"cloud":[["path",{"d":"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"}]],"bird":[["path",{"d":"M16 7h.01"}],["path",{"d":"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"}],["path",{"d":"m20 7 2 .5-2 .5"}],["path",{"d":"M10 18v3"}],["path",{"d":"M14 17.75V21"}],["path",{"d":"M7 18a6 6 0 0 0 3.84-10.61"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"tag":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"play":[["path",{"d":"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"user-plus":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"19","x2":"19","y1":"8","y2":"14"}],["line",{"x1":"22","x2":"16","y1":"11","y2":"11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"log-out":[["path",{"d":"m16 17 5-5-5-5"}],["path",{"d":"M21 12H9"}],["path",{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"layout-dashboard":[["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"}],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"}]],"package":[["path",{"d":"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"}],["path",{"d":"M12 22V12"}],["polyline",{"points":"3.29 7 12 12 20.71 7"}],["path",{"d":"m7.5 4.27 9 5.15"}]],"wallet":[["path",{"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],["path",{"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"badge":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"bell":[["path",{"d":"M10.268 21a2 2 0 0 0 3.464 0"}],["path",{"d":"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"}]],"mic":[["path",{"d":"M12 19v3"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3"}]],"scan-line":[["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M7 12h10"}]],"refrigerator":[["path",{"d":"M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"}],["path",{"d":"M5 10h14"}],["path",{"d":"M15 7v6"}]],"pill":[["path",{"d":"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"}],["path",{"d":"m8.5 8.5 7 7"}]],"calculator":[["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2"}],["line",{"x1":"8","x2":"16","y1":"6","y2":"6"}],["line",{"x1":"16","x2":"16","y1":"14","y2":"18"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M8 18h.01"}]],"sliders-horizontal":[["path",{"d":"M10 5H3"}],["path",{"d":"M12 19H3"}],["path",{"d":"M14 3v4"}],["path",{"d":"M16 17v4"}],["path",{"d":"M21 12h-9"}],["path",{"d":"M21 19h-5"}],["path",{"d":"M21 5h-7"}],["path",{"d":"M8 10v4"}],["path",{"d":"M8 12H3"}]],"camera":[["path",{"d":"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"}],["circle",{"cx":"12","cy":"13","r":"3"}]],"chef-hat":[["path",{"d":"M10 11v5"}],["path",{"d":"M14 11v5"}],["path",{"d":"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"}],["path",{"d":"M6 16h12"}]],"user":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"}],["circle",{"cx":"12","cy":"7","r":"4"}]],"log-in":[["path",{"d":"m10 17 5-5-5-5"}],["path",{"d":"M15 12H3"}],["path",{"d":"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"milk":[["path",{"d":"M8 2h8"}],["path",{"d":"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"}],["path",{"d":"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"}]],"egg":[["path",{"d":"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12"}]]};return {createIcons:function renderIcons(){
+const lucide=(()=>{const shapes={"link":[["path",{"d":"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"}],["path",{"d":"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"}],["path",{"d":"m9 15 6-6"}]],"calendar-days":[["path",{"d":"M8 2v3"}],["path",{"d":"M16 2v3"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M8 13h.01"}],["path",{"d":"M12 13h.01"}],["path",{"d":"M16 13h.01"}],["path",{"d":"M8 17h.01"}],["path",{"d":"M12 17h.01"}],["path",{"d":"M16 17h.01"}]],"square":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}]],"volume-2":[["path",{"d":"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"}],["path",{"d":"M16 9a5 5 0 0 1 0 6"}],["path",{"d":"M19.364 18.364a9 9 0 0 0 0-12.728"}]],"cooking-pot":[["path",{"d":"M2 12h20"}],["path",{"d":"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"}],["path",{"d":"m4 8 16-4"}],["path",{"d":"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"}]],"shopping-basket":[["path",{"d":"m15 11-1 9"}],["path",{"d":"m19 11-4-7"}],["path",{"d":"M2 11h20"}],["path",{"d":"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"}],["path",{"d":"M4.5 15.5h15"}],["path",{"d":"m5 11 4-7"}],["path",{"d":"m9 11 1 9"}]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744"}],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87"}],["circle",{"cx":"9","cy":"7","r":"4"}]],"settings":[["path",{"d":"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"speech":[["path",{"d":"M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.8 5.8 0 0 1 .029 2.758L2 20"}],["path",{"d":"M19.8 17.8a7.5 7.5 0 0 0 .003-10.603"}],["path",{"d":"M17 15a3.5 3.5 0 0 0-.025-4.975"}]],"undo":[["path",{"d":"M3 7v6h6"}],["path",{"d":"M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"}]],"leaf":[["path",{"d":"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"}],["path",{"d":"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"}]],"map-pin":[["path",{"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],["circle",{"cx":"12","cy":"10","r":"3"}]],"cloud":[["path",{"d":"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"}]],"bird":[["path",{"d":"M16 7h.01"}],["path",{"d":"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"}],["path",{"d":"m20 7 2 .5-2 .5"}],["path",{"d":"M10 18v3"}],["path",{"d":"M14 17.75V21"}],["path",{"d":"M7 18a6 6 0 0 0 3.84-10.61"}]],"text":[["path",{"d":"M21 5H3"}],["path",{"d":"M15 12H3"}],["path",{"d":"M17 19H3"}]],"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"tag":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor"}]],"code":[["path",{"d":"m16 18 6-6-6-6"}],["path",{"d":"m8 6-6 6 6 6"}]],"home":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"arrow-right":[["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]],"play":[["path",{"d":"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"user-plus":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],["circle",{"cx":"9","cy":"7","r":"4"}],["line",{"x1":"19","x2":"19","y1":"8","y2":"14"}],["line",{"x1":"22","x2":"16","y1":"11","y2":"11"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"log-out":[["path",{"d":"m16 17 5-5-5-5"}],["path",{"d":"M21 12H9"}],["path",{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}]],"grid":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}]],"copy":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]],"goal":[["path",{"d":"M12 13V2l8 4-8 4"}],["path",{"d":"M20.561 10.222a9 9 0 1 1-12.55-5.29"}],["path",{"d":"M8.002 9.997a5 5 0 1 0 8.9 2.02"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"check":[["path",{"d":"M20 6 9 17l-5-5"}]],"download":[["path",{"d":"M12 15V3"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{"d":"m7 10 5 5 5-5"}]],"search":[["path",{"d":"m21 21-4.34-4.34"}],["circle",{"cx":"11","cy":"11","r":"8"}]],"chart-column":[["path",{"d":"M3 3v16a2 2 0 0 0 2 2h16"}],["path",{"d":"M18 17V9"}],["path",{"d":"M13 17V5"}],["path",{"d":"M8 17v-3"}]],"target":[["circle",{"cx":"12","cy":"12","r":"10"}],["circle",{"cx":"12","cy":"12","r":"6"}],["circle",{"cx":"12","cy":"12","r":"2"}]],"layout-dashboard":[["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"}],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"}],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"}],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"}]],"package":[["path",{"d":"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"}],["path",{"d":"M12 22V12"}],["polyline",{"points":"3.29 7 12 12 20.71 7"}],["path",{"d":"m7.5 4.27 9 5.15"}]],"wallet":[["path",{"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],["path",{"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}]],"shield-check":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"m9 12 2 2 4-4"}]],"x":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]],"badge":[["path",{"d":"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"}]],"ellipsis":[["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}],["circle",{"cx":"5","cy":"12","r":"1"}]],"bell":[["path",{"d":"M10.268 21a2 2 0 0 0 3.464 0"}],["path",{"d":"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"}]],"mic":[["path",{"d":"M12 19v3"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3"}]],"scan-line":[["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}],["path",{"d":"M7 12h10"}]],"refrigerator":[["path",{"d":"M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"}],["path",{"d":"M5 10h14"}],["path",{"d":"M15 7v6"}]],"pill":[["path",{"d":"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"}],["path",{"d":"m8.5 8.5 7 7"}]],"calculator":[["rect",{"width":"16","height":"20","x":"4","y":"2","rx":"2"}],["line",{"x1":"8","x2":"16","y1":"6","y2":"6"}],["line",{"x1":"16","x2":"16","y1":"14","y2":"18"}],["path",{"d":"M16 10h.01"}],["path",{"d":"M12 10h.01"}],["path",{"d":"M8 10h.01"}],["path",{"d":"M12 14h.01"}],["path",{"d":"M8 14h.01"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M8 18h.01"}]],"sliders-horizontal":[["path",{"d":"M10 5H3"}],["path",{"d":"M12 19H3"}],["path",{"d":"M14 3v4"}],["path",{"d":"M16 17v4"}],["path",{"d":"M21 12h-9"}],["path",{"d":"M21 19h-5"}],["path",{"d":"M21 5h-7"}],["path",{"d":"M8 10v4"}],["path",{"d":"M8 12H3"}]],"camera":[["path",{"d":"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"}],["circle",{"cx":"12","cy":"13","r":"3"}]],"chef-hat":[["path",{"d":"M10 11v5"}],["path",{"d":"M14 11v5"}],["path",{"d":"M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"}],["path",{"d":"M6 16h12"}]],"user":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"}],["circle",{"cx":"12","cy":"7","r":"4"}]],"log-in":[["path",{"d":"m10 17 5-5-5-5"}],["path",{"d":"M15 12H3"}],["path",{"d":"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"}]],"file":[["path",{"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{"d":"M14 2v5a1 1 0 0 0 1 1h5"}]],"milk":[["path",{"d":"M8 2h8"}],["path",{"d":"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"}],["path",{"d":"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"}]],"egg":[["path",{"d":"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12"}]]};return {createIcons:function renderIcons(){
   for(const placeholder of document.querySelectorAll('i[data-lucide]')){
    const name=placeholder.dataset.lucide
    if(!shapes[name])continue
@@ -396,7 +419,7 @@ async function quickExpense(input){
   if(!match||!+match[2])return false
   const name=match[1].trim(),cost=+match[2]
   if(!name||/\b(?:kg|litre|gram|kilo|and)\b/i.test(name))return false
-  logItem(name,cost,'expense',$('category')?.value||'Groceries')
+  logItem(name,cost,'expense',guessCategory(name))
   page=0
   if(!await save('entry',{quick:true}))return true
   const record=s.log[0]
@@ -523,7 +546,7 @@ const provider=()=>sarvamEnabled?'Sarvam AI':'Browser voice'
 const phrase=(en,hi,bn)=>({en,hi,bn})[lang]
 function voiceInfo(){
   return sarvamEnabled?
-    '<div class="foot">Sarvam AI · Saaras v4 → Bulbul v3 · '+lang+'-IN</div><p>Audio and replies are sent to Sarvam. Tap Speak now, then Stop & send. Try “आज का बजट कितना है?”</p>':
+    '<div class="foot">Sarvam AI · Saaras · Ghar AI · Bulbul · '+lang+'-IN</div><p>Audio, typed requests and translated reports are sent to Sarvam. Tap Speak now, then Stop & send. Try “आज का बजट कितना है?”</p>':
     '<div class="foot">Browser voice · For Sarvam, run Start-GharOS.cmd with your API key and open the local dashboard.</div>'
 }
 function stopReply(){
@@ -733,10 +756,10 @@ async function refreshAccount(){
  if(checking||!me||saving||document.hidden||document.querySelector('.voicePanel'))return
  try{
   checking=true
-  const before=accountData,data=await api('current',{version:before.version})
+  const before=accountData,data=await api('current',{version:before.version,day:before.insights?.day})
   if(data?.unchanged)return
   if(!data||data.id!==me.id)return location.reload()
-  if(!saving&&before===accountData&&data.version!==before.version&&(!modal.open||data.people.find(x=>x.id===data.id).role!==me.role)){
+  if(!saving&&before===accountData&&(data.version!==before.version||data.insights?.day!==before.insights?.day)&&(!modal.open||data.people.find(x=>x.id===data.id).role!==me.role)){
    modal.close();adopt(data);render()
   }
  }catch{}finally{checking=false}
@@ -814,12 +837,41 @@ async function copyInvite(button,link){
 }
 </script><script>/* Shared operations for the browser-only household and signed-in homes.
    Signed-in requests always run again against the server's current state. */
-function householdOperation(state, actor, op, id) {
+function householdOperation(state, actor, op, id, offset=-new Date().getTimezoneOffset()) {
   function requireValue(ok, message) {
     if (!ok) throw Object.assign(new Error(message), {status:400})
   }
   const validText=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max
   const validAmount=value=>Number.isSafeInteger(value)&&value>=0&&value<=1000000000
+  if(op.action==='batch'){
+    requireValue(Array.isArray(op.rows)&&op.rows.length&&op.rows.length<=12&&op.rows.every(r=>r&&validText(r.name,100)&&validText(r.category,40)&&validAmount(r.cost)&&r.cost>0),'Check expense amounts.')
+    const at=Date.now()
+    op.rows.forEach((r,i)=>{
+      state.balance-=r.cost
+      state.log.unshift({id:id+'-'+i,name:r.name.trim(),cost:r.cost,category:r.category,kind:'expense',by:actor.name,byId:actor.id,at,date:new Date(at+offset*60000).toLocaleDateString('en-IN',{timeZone:'UTC'})})
+    })
+    return
+  }
+  if(op.action==='goal'||op.action==='reminder'){
+    const goal=op.action==='goal',items=goal?(state.goals??=[]):(state.reminders??=[])
+    requireValue(items.length<200&&validText(op.name,80)&&validAmount(op.cost)&&op.cost>0,'Check the name and amount.')
+    requireValue(goal||Number.isInteger(op.day)&&op.day>0&&op.day<100000,'Select a date.')
+    items.push({id,name:op.name.trim(),cost:op.cost,...(goal?{saved:0}:{day:op.day,paid:false})})
+    return
+  }
+  if(op.action==='fund'){
+    const goal=state.goals?.find(g=>g.id===op.item)
+    requireValue(goal&&validAmount(op.cost)&&op.cost>0&&goal.saved+op.cost<=goal.cost&&op.cost<=state.balance-state.bills-state.travel-state.reserve,'Check the remaining goal and available balance.')
+    goal.saved+=op.cost
+    state.balance-=op.cost
+    return
+  }
+  if(op.action==='settle'){
+    const bill=state.reminders?.find(b=>b.id===op.item)
+    requireValue(bill,'Unknown reminder.')
+    bill.paid=!bill.paid
+    return
+  }
   const list=state.shopping??=[]
   if(op.action==='correct'){
     const row=state.log.find(x=>x.id===op.item)
@@ -859,7 +911,7 @@ function householdOperation(state, actor, op, id) {
 }
 if(typeof module!=='undefined')module.exports=householdOperation
 </script><script>const routes=['/','/inventory','/expenses','/plan','/rescue','/family','/shopping']
-const categories=['Groceries','Food','Travel','Bills','Health','Home','Other']
+const categories=['Groceries','Food','Travel','Bills','Health','Home','Rent','Fuel','Shopping','Entertainment','Education','Subscriptions','Other']
 const routeIndex=()=>Math.max(0,routes.indexOf(location.pathname))
 function navigate(n,historyEntry=true){
  page=n
@@ -880,7 +932,7 @@ function operate(op){
  }
  try{
   householdOperation(s,{name:user,role:'Owner'},op,crypto.randomUUID())
-  save()
+  return save()
  }catch(e){alert(e.message)}
 }
 function shoppingView(){
@@ -975,11 +1027,7 @@ function ingredientMatch(k,name){
 }
 
 function previewPurchase(price){
- const available=free-price
- const allowance=days?Math.floor(Math.max(0,available)/days):0
- const gap=Math.max(0,s.minimum*days-available)
- const previousGap=Math.max(0,s.minimum*days-free)
- return {available,allowance,gap,addedGap:gap-previousGap}
+ return purchaseProjection(free,days,s.minimum,price)
 }
 function affordability(price=0){
  if(!days){
@@ -1025,16 +1073,21 @@ function setPrice(value,replace=true){
     <progress max="${Math.max(free,1)}" value="${Math.max(available,0)}"></progress>
     <b>${message}</b></section>`
 }
-function voicePurchase(text){
+async function voicePurchase(text){
  const query=text.replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534))).replace(/(\d),(?=\d)/g,'$1').replace(/(\d),(?=\d)/g,'$1')
- if(!/afford|can i (buy|spend)|what if|खरीद|खर्च कर|ले लूं|ले लूँ| কিন|কিনতে|খরচ কর/i.test(query))return false
+ if(!/afford|kharid|can i (buy|spend)|what if|खरीद|खर्च कर|ले लूं|ले लूँ| কিন|কিনতে|খরচ কর/i.test(query))return false
  const amounts=query.match(/\d+/g)
  if(!days||amounts?.length!==1||+amounts[0]>1e9||/\d\.\d/.test(query)){
   $('status').textContent=days?'Ask about one price in whole rupees.':'Set your next payday first.'
   return true
  }
  const price=Number(amounts[0])
- const {allowance,gap}=previewPurchase(price)
+ const status=$('status')
+ let projection
+ try{projection=me?await api('projection',{price,version:accountData.version}):previewPurchase(price)}
+ catch(e){status.textContent=e.message;return true}
+ if(!status.isConnected||!modal.open)return true
+ const {allowance,gap}=projection
  affordability(price)
  speakReply(phrase(
   'After spending '+price+' rupees, your daily budget would be '+allowance+' rupees.'+(gap?' Your essentials would be short by '+gap+' rupees.':''),
@@ -1078,6 +1131,189 @@ if(location.protocol!=='file:'&&!location.pathname.endsWith('/GharOS.html')&&'se
   else if(document.querySelector('#authError')?.dataset.offline)boot()
  })
 }
+</script><script>function moneyInsights(state,offset,now=Date.now()){
+ const local=t=>new Date(t+offset*60000)
+ const d=local(now),day=Math.floor((now+offset*60000)/86400000)
+ const month=t=>local(t).getUTCFullYear()*12+local(t).getUTCMonth()
+ const groups=[new Map(),new Map()],spent=[0,0],saved=[0,0]
+ for(const row of state.log){
+  if(row.voided||!row.at)continue
+  const i=month(now)-month(row.at)
+  if(i!==0&&i!==1)continue
+  const category=row.category||'Other'
+  spent[i]+=row.cost
+  saved[i]+=row.saving||0
+  if(row.cost)groups[i].set(category,(groups[i].get(category)||0)+row.cost)
+ }
+ const breakdown=Array.from(groups[0],([name,total])=>({name,total,before:groups[1].get(name)||0})).sort((a,b)=>b.total-a.total)
+ const flexible=breakdown.filter(x=>['Food','Shopping','Entertainment','Subscriptions'].includes(x.name))
+ const leak=flexible.find(x=>x.before&&x.total>x.before)||flexible[0]
+ const spikes=breakdown.filter(x=>x.before>0&&x.total>x.before).map(x=>({...x,increase:x.total-x.before})).sort((a,b)=>b.increase-a.increase)
+ const potential=Math.floor((leak?.total||0)*.2)
+ const goals=state.goals||[],due=(state.reminders||[]).filter(x=>!x.paid).sort((a,b)=>a.day-b.day)
+ const days=Math.max(0,state.end-day),needs=state.minimum*days
+ const free=state.balance-state.bills-state.travel-state.reserve
+ const daily=days?Math.max(0,Math.floor(free/days)):0
+ const factors=[
+ ['Essentials covered',days&&state.minimum?Math.round(40*Math.min(1,Math.max(0,free)/needs)):0,40],
+ ['Reserve funded',state.reserve>0&&state.balance>=state.reserve+state.bills+state.travel?20:0,20],
+ ['Bills covered',state.balance>=state.bills&&!due.some(x=>x.day<day)&&due.filter(x=>x.day<=state.end).reduce((a,x)=>a+x.cost,0)<=state.bills?20:0,20],
+ ['Goal progress',goals.length?Math.round(20*goals.reduce((a,x)=>a+x.saved/x.cost,0)/goals.length):0,20]]
+ return {day,month:d.toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'UTC'}),spent,saved,breakdown,spikes,leak,potential,due,goals,daily,factors,score:factors.reduce((a,x)=>a+x[1],0)}
+}
+function purchaseProjection(free,days,minimum,price){
+ const available=free-price
+ const allowance=days?Math.floor(Math.max(0,available)/days):0
+ const gap=Math.max(0,minimum*days-available)
+ return {available,allowance,gap,addedGap:gap-Math.max(0,minimum*days-free)}
+}
+if(typeof module!=='undefined')module.exports=Object.assign(moneyInsights,{purchaseProjection})
+</script><script>const insights=()=>me?accountData.insights:moneyInsights(s,-new Date().getTimezoneOffset())
+function nextStep(m){
+ const x=m.leak?.name
+ if(x==='Food')return phrase('Try one pantry meal before ordering.','ऑर्डर करने से पहले घर के सामान से खाना बनाएं।','অর্ডার করার আগে ঘরের উপকরণ দিয়ে রান্না করুন।')
+ if(x==='Shopping')return phrase('Test your next purchase against essentials before checkout.','खरीदने से पहले ज़रूरी खर्चों की जाँच करें।','কেনার আগে প্রয়োজনীয় খরচ যাচাই করুন।')
+ if(x==='Subscriptions')return phrase('Check for unused renewals before the next billing date.','अगले बिल से पहले बेकार सदस्यता जाँचें।','পরের বিলের আগে অব্যবহৃত সাবস্ক্রিপশন দেখুন।')
+ if(x==='Entertainment')return phrase('Set a limit for your next outing.','अगली बार बाहर जाने का बजट तय करें।','পরের বার বাইরে যাওয়ার বাজেট ঠিক করুন।')
+ return ''
+}
+function savingTip(m){
+ const x=m.leak
+ if(!x)return 'Log food, shopping, entertainment or subscription costs to spot flexible spending.'
+ return x.name+' · '+cash(x.total)+' this month. '+(x.before?'Last month '+cash(x.before)+'. ':'')+'A 20% cut could free up '+cash(m.potential)+'.'
+}
+function savingsHub(){
+ const m=insights(),bill=m.due[0],g=m.goals.find(x=>x.saved<x.cost)
+ return `<section class="card pulseHub">
+ <div class="line"><div><div class="tag">GharOS v3 · ${m.month}</div><h2>Savings impact</h2></div>${btn('Monthly report','reportView()','chart-column','link')}</div>
+ <div class="metrics"><div><small>Spent</small><strong>${cash(m.spent[0])}</strong></div><div><small>Rescue savings</small><strong>${cash(m.saved[0])}</strong></div><div><small>Possible cut</small><strong>${cash(m.potential)}</strong></div></div>
+ <div class="row advice"><button class="score" style="--points:${m.score}%" onclick="scoreView()" aria-label="Financial health ${m.score} out of 100"><b>${m.score}<small>/100</small></b></button>
+ <div><b>Spending check</b><p>${esc(savingTip(m))} ${esc(nextStep(m))}</p>${btn('How is my score calculated?','scoreView()','','link')}</div></div>
+ <div class="targets"><button onclick="targets(true)">${icon('target')}<span>Savings goals<small>${g?esc(g.name)+' · '+cash(g.saved)+' of '+cash(g.cost):m.goals.length?'All goals reached':'Set a target'}</small></span></button>
+ <button onclick="targets(false)" class="${bill&&bill.day<=today()+3?'nearDue':''}">${icon('calendar-days')}<span>Bill reminders<small>${bill?esc(bill.name)+' · '+dueLabel(bill):'No pending bills'}</small></span></button></div></section>`
+}
+function dueLabel(b){
+ const n=b.day-today()
+ return n<0?-n+' days overdue':n===0?'Due today':'Due in '+n+' days'
+}
+function scoreView(){
+ const m=insights()
+ show('Financial health · '+m.score+'/100','<p>A household planning score based on your entries. Missing targets earn no progress points.</p>'+m.factors.map(([name,value,max],i)=>'<div class="entry">'+line('<b>'+name+'</b>',value+' / '+max)+'<progress value="'+value+'" max="'+max+'"></progress><small>'+['Share of remaining daily essentials covered after reservations. Set your minimum and payday in Settings.','Full points when a positive reserve, bills and travel fit in the balance.','No overdue reminders, balance covers bills and upcoming bills through payday fit the bills allocation.','Average percentage funded across all savings goals.'][i]+'</small></div>').join(''))
+}
+function targets(goal){
+ const m=insights(),list=goal?m.goals:[...m.due,...(s.reminders||[]).filter(x=>x.paid)]
+ const form='<form id="newTarget">'+field(goal?'Goal name':'Bill name','targetName','','text')+field(goal?'Target (₹)':'Amount (₹)','targetCost','','number',1)+(goal?'':field('Due date','targetDay',new Date(today()*86400000).toISOString().slice(0,10),'date','2000-01-01'))+'<button class="primary">'+(goal?'Create goal':'Add reminder')+'</button></form>'
+ show(goal?'Savings goals':'Bill reminders','<p>'+(goal?'Setting money aside reduces the available balance. It is not an expense.':'In-app reminders. Marking paid clears a reminder only. Log the payment separately and adjust reserved bills in Settings.')+'</p>'+list.map((x,i)=>'<div class="entry"><b>'+esc(x.name)+'</b><p>'+(goal?cash(x.saved)+' / '+cash(x.cost)+'<progress max="'+x.cost+'" value="'+x.saved+'"></progress>':cash(x.cost)+' · '+new Date(x.day*86400000).toLocaleDateString('en-IN',{timeZone:'UTC'})+' · '+(x.paid?'Paid':dueLabel(x)))+'</p>'+(viewer()?'':goal&&x.saved===x.cost?'Goal reached':btn(goal?'Set aside':x.paid?'Reopen':'Mark paid','targetAction('+i+')'))+'</div>').join('')+(viewer()?'':form))
+ if(viewer())return
+ $('newTarget').onsubmit=e=>{
+  e.preventDefault()
+  operate({action:goal?'goal':'reminder',name:$('targetName').value,cost:+$('targetCost').value,day:goal?undefined:$('targetDay').valueAsNumber/86400000})
+ }
+ window.targetAction=i=>{
+  const x=list[i]
+  if(!goal)return operate({action:'settle',item:x.id})
+  show('Set aside for '+esc(x.name),'<form id="deposit">'+field('Amount (₹)','fundCost','','number',1)+'<p>Unreserved balance '+cash(free)+' · Goal remaining '+cash(x.cost-x.saved)+'</p><button class="primary">Set aside</button></form>')
+  $('fundCost').max=Math.max(0,Math.min(x.cost-x.saved,free))
+  $('deposit').onsubmit=e=>{e.preventDefault();operate({action:'fund',item:x.id,cost:+$('fundCost').value})}
+ }
+}
+function reportText(m){
+ const top=m.breakdown[0]
+ return phrase(
+ 'This month you spent '+m.spent[0]+' rupees. Last month you spent '+m.spent[1]+'. Food rescue saved '+m.saved[0]+' rupees, compared with '+m.saved[1]+' last month. '+(top?'Top category: '+top.name+', '+top.total+' rupees. ':'')+savingTip(m),
+ 'इस महीने खर्च '+m.spent[0]+' रुपये, पिछले महीने '+m.spent[1]+' रुपये। खाना बचाकर '+m.saved[0]+' रुपये बचाए। '+(top?'सबसे अधिक खर्च '+top.name+' पर '+top.total+' रुपये। ':'')+(m.leak?m.leak.name+' में बीस प्रतिशत कटौती से '+m.potential+' रुपये बच सकते हैं।':''),
+ 'এই মাসে খরচ '+m.spent[0]+' টাকা, গত মাসে '+m.spent[1]+' টাকা। খাবার বাঁচিয়ে সাশ্রয় '+m.saved[0]+' টাকা। '+(top?'সবচেয়ে বেশি খরচ '+top.name+' '+top.total+' টাকা। ':'')+(m.leak?m.leak.name+' খরচ কুড়ি শতাংশ কমালে '+m.potential+' টাকা বাঁচতে পারে।':''))
+}
+function reportView(){
+ const m=insights()
+ show(m.month+' · Family report','<p id="reportText">'+esc(reportText(m))+'</p>'+btn('Read aloud','readReport()','volume-2','primary')+'<p>'+esc(nextStep(m))+'</p>'+(m.spikes.length?'<section class="foot"><b>Already above last month</b>'+m.spikes.map(x=>'<p>'+esc(x.name)+' · '+cash(x.increase)+' more</p>').join('')+'</section>':'')+'<p>Month to date compared with the full previous month. Only dated entries are included.</p>'+m.breakdown.map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b>',cash(x.total))+'<progress max="'+m.spent[0]+'" value="'+x.total+'"></progress><small>Previous month · '+cash(x.before)+'</small></div>').join('')+'<p class="foot">Rescue savings use your confirmed avoided order costs. Possible cuts are estimates and excluded from savings.</p>')
+}
+async function readReport(){
+ const el=$('reportText'),m=insights()
+ let text=reportText(m)
+ if(sarvamEnabled&&lang!=='en'){
+  const top=m.breakdown[0]
+  const english='This month: '+m.spent[0]+' rupees spent. Last month: '+m.spent[1]+' rupees spent. Food rescue saved '+m.saved[0]+' rupees this month. '+(top?'Top category '+top.name+' '+top.total+' rupees. ':'')+savingTip(m).replaceAll(',','')
+  try{
+   const out=await sarvamRequest('translate',english)
+   if(out.text.match(/\d+/g)?.join()===english.match(/\d+/g)?.join())text=out.text
+  }catch{}
+ }
+ if(el?.isConnected){el.textContent=text;speakReply(text+' '+nextStep(m))}
+}
+
+function guessCategory(name){
+ for(const [key,re] of Object.entries({
+ Fuel:/petrol|fuel|diesel|पेट्रोल|পেট্রোল/i,Food:/lunch|dinner|swiggy|zomato|coffee|लंच|खाना|লাঞ্চ/i,
+ Rent:/rent|किराया|ভাড়া/i,Health:/doctor|medicine|hospital|दवा|ওষুধ/i,Education:/school|tuition|college|fees|स्कूल|স্কুল/i,
+ Entertainment:/movie|cinema|फिल्म|সিনেমা/i,Subscriptions:/netflix|spotify|subscription/i,Travel:/taxi|uber|ola\b|bus|train|ऑटो|বাস/i,
+ Bills:/electric|bill|wifi|बिल|বিল/i,Shopping:/shoes|shirt|shopping|कपड़े|জুতো/i,Groceries:/milk|sabzi|vegetable|grocery|rice|दूध|सब्ज|দুধ|সবজি/i
+ }))if(re.test(name))return key
+ return 'Other'
+}
+function reviewRows(rows){
+ show('Review expenses','<form id="batchForm">'+rows.map(r=>'<fieldset><input aria-label="Expense" required maxlength="100" value="'+esc(r.name)+'"><div class="row"><input aria-label="Rupees" type="number" required min="1" max="1000000000" value="'+r.cost+'"><select aria-label="Category">'+categories.map(c=>'<option '+(c===r.category?'selected':'')+'>'+c+'</option>').join('')+'</select></div></fieldset>').join('')+'<button class="primary">Confirm expenses</button></form>')
+ $('batchForm').onsubmit=async e=>{
+  e.preventDefault()
+  const rows=Array.from(e.target.querySelectorAll('fieldset'),f=>({name:f.elements[0].value,cost:+f.elements[1].value,category:f.elements[2].value}))
+  if(await operate({action:'batch',rows})){
+   const n=rows.reduce((a,x)=>a+x.cost,0)
+   speakReply(phrase('Logged '+n+' rupees. Balance '+s.balance+'.',n+' रुपये दर्ज हुए। शेष '+s.balance+' रुपये।',n+' টাকা যোগ হয়েছে। বাকি '+s.balance+' টাকা।'))
+  }
+ }
+}
+async function handleMoney(input){
+ const status=$('status'),text=input.trim().replace(/[०-९০-৯]/g,c=>String(c.charCodeAt(0)-(c<'০'?2406:2534)))
+ const m=insights()
+ function respond(kind){
+  if(kind==='report'||kind==='leaks'){reportView();readReport();return true}
+  if(kind==='pantry'){
+   const names=soon.map(x=>x.name).join(', '),meal=meals()[0]?.[0]||''
+   speakReply(names?phrase('Use soon: ','जल्द इस्तेमाल करें: ','শীঘ্রই ব্যবহার করুন: ')+names.slice(0,400)+'. '+meal:phrase('Nothing expires in the next two days.','दो दिन में कुछ खराब नहीं होने वाला है।','দুই দিনের মধ্যে কিছু মেয়াদ শেষ হচ্ছে না।'))
+   return true
+  }
+  if(kind==='goals'||kind==='bills'){
+   const goal=kind==='goals',x=goal?m.goals.find(g=>g.saved<g.cost):m.due[0]
+   targets(goal)
+   speakReply(x?x.name+' · '+(goal?x.cost-x.saved:x.cost)+phrase(' rupees remaining',' रुपये बाकी',' টাকা বাকি'):phrase('Nothing pending.','कुछ बाकी नहीं है।','কিছু বাকি নেই।'))
+   return true
+  }
+  if(kind==='balance')return answerVoice('budget')
+  return false
+ }
+ if(/afford|can i buy|सकता|सकती|क्या मैं|পারব|কিনতে|\?/i.test(text)&&await voicePurchase(text))return true
+ if(/expir|pantry|kharab|खराब|एक्सपायर|মেয়াদ/i.test(text))return respond('pantry')
+ if(/report|saving|leaks?|most spent|बचत|रिपोर्ट|खर्च कहाँ|সঞ্চয়|রিপোর্ট/i.test(text)&&!/\d/.test(text))return respond('report')
+ if(/goal|लक्ष्य|লক্ষ্য/i.test(text)&&!/\d/.test(text))return respond('goals')
+ if(/due|reminder|बिल कब|বিল কবে/i.test(text)&&!/\d/.test(text))return respond('bills')
+ if(!/\d/.test(text)&&answerVoice(text))return true
+ if(!/afford|खरीद|खर्च कर|ले लूं| কিন|खरीदना|kharid|^(can|buy|what|kya|क्या|কী|কি )/i.test(text)&&await quickExpense(text))return true
+ if(!/(और|and |এবং|aur )/i.test(text)&&await voicePurchase(text))return true
+ if(sarvamEnabled){
+  status.textContent='Ghar AI · Understanding your request…'
+  try{
+   const data=await sarvamRequest('intent',text)
+   if(!status.isConnected||!modal.open)return true
+   if(respond(data.intent))return true
+   if(data.intent==='afford'&&Number.isSafeInteger(data.price)&&data.price>0)return voicePurchase('afford '+data.price)
+   if(data.intent==='spend'&&Array.isArray(data.rows)&&data.rows.length&&data.rows.length<=12&&data.rows.every(r=>typeof r?.name==='string'&&Number.isSafeInteger(r.cost)&&r.cost>0)){
+    reviewRows(data.rows.map(r=>({...r,category:categories.includes(r.category)?r.category:guessCategory(r.name)})))
+    return true
+   }
+  }catch{if(!status.isConnected)return true}
+ }
+ const parts=text.split(/\s+(?:and|aur|और|এবং|আর)\s+/i)
+ const rows=parts.map(p=>p.match(/^([^\d]+?)\s+₹?(\d+)\s*(?:rupees|रुपये|টাকা)?[।.]?$/i))
+ if(rows.length>1&&rows.length<=12&&rows.every(Boolean)){
+  reviewRows(rows.map(([,name,cost])=>({name,cost:+cost,category:guessCategory(name)})))
+  return true
+ }
+ if(!/\d/.test(text)||/[?？]/.test(text)){
+  status.textContent='Try “monthly report”, “bills due”, “pantry expiry” or “petrol 500 and lunch 250”.'
+  return true
+ }
+ return false
+}
 </script><script>const $=id=>document.getElementById(id), icon=i=>'<i data-lucide="'+i+'"></i>', esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const cash=n=>'₹'+n.toLocaleString('en-IN'), today=()=>Math.floor((Date.now()+(accountData?.calendarOffset??-new Date().getTimezoneOffset())*60000)/86400000)
 const initial=()=>({members:['Ananya','Rahul','Meera','Arjun'],balance:2500,end:today()+12,bills:300,travel:500,reserve:300,minimum:100,stock:[['Paneer','200 g',1],['Tomatoes','500 g',2],['Bread','6 slices',2],['Milk','500 ml',3],['Rice','3 kg',60],['Atta','2 kg',40]].map(([name,q,d])=>({name,q,end:today()+d})),log:[],saved:0,rescued:0})
@@ -1112,9 +1348,9 @@ const budget=budgetCard(values,colors,sum)
 const log=(page===5?s.log:s.log.slice(0,5)).map(x=>'<div class="entry">'+line('<b>'+esc(x.name)+'</b><small>'+esc(x.by)+' · '+esc(x.date)+'</small>','<b>'+cash(x.cost)+'</b>')+'</div>').join('')||'<p>New household entries will appear here.</p>'
 const card=(t,b)=>'<section class="card" style="margin-top:20px"><h2>'+t+'</h2>'+b+'</section>'
 let body=''
-if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><div class="line"><h2>Quick actions</h2>${btn('Can I afford it?','affordability()','calculator','tryPrice')}</div>${actions}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
+if(!page)body=`<section class="hero">${scene()}<div class="row tag"><button class="orbButton" aria-label="Voice assistant" onclick="entry(1)">${voiceOrb()}</button> Daily briefing <span class="provider">${provider()}</span></div><h2>${counter("daily",daily)} available today</h2><p>${esc(lang==='en'?brief.split('. ').slice(1).join('. '):brief)} ${warning}</p>${btn(playing?'Stop audio':'Play briefing','playBrief()' ,playing?'square':'volume-2','primary')}</section><div class="line"><h2>Quick actions</h2>${btn('Can I afford it?','affordability()','calculator','tryPrice')}</div>${actions}${savingsHub()}<div class="grid">${budget}<section class="card">${line('<h2>Use soon</h2>',btn('View inventory →','go(1)','','link'))}${stock()}</section></div>`+card('Savings & food rescue','<p>'+counter('saved',s.saved)+' confirmed savings · '+s.rescued+' meals made from pantry items</p>'+plant())+card('Recent activity',log)
 if(page===1)body=actions+card('Household stock',btn('Add item','edit(-1)','plus')+stock(true))+shoppingView()
-if(page===2)body=actions+ledgerView()
+if(page===2)body=actions+savingsHub()+ledgerView()
 if(page===6)body=shoppingView()
 if(page===3)body=card('PocketPilot · '+days+' days',btn('Adjust budget','settings()','sliders-horizontal')+'<p>'+ (warning||'Your daily essentials target is covered.')+'</p><p>After bills, travel and emergency funds, '+cash(free)+' remains for '+s.members.length+' people. Daily household target is '+cash(s.minimum)+'.</p>')+card('Daily plan',Array.from({length:days},(_,i)=>'<div class="entry">'+line('<b>Day '+(i+1)+'</b><p>'+esc(planMeal(i))+'</p>',cash(daily+(i>=days-free%days?1:0)))+'</div>').join(''))
 if(page===4)body=card('Cook from your pantry',btn(visionEnabled?'Scan fridge':'Add from photo','entry(3)','camera')+'<p>Check quantities and freshness before cooking. Estimates assume pantry staples are available.</p>'+(meals().length?'':'<p class="foot">No complete recipes yet. Try bread with paneer or tomatoes, or rice with dal.</p>')+meals().map((m,i)=>'<div class="entry"><b>'+m[0]+'</b><p>'+m[2]+'</p>'+btn('Estimate savings','rescue('+i+')','chef-hat')+'</div>').join('')+btn('Add ingredients','edit(-1)','plus'))
@@ -1137,7 +1373,7 @@ $('period').max=365
 function resetDemo(){if(confirm('Replace all local household data with the sample family?')){s=initial();user=sessionStorage.person=s.members[0];save()}}
 function applyBudget(e){e.preventDefault();s.balance=+$('money').value;s.end=today()+Number($('period').value);for(let k of ['bills','travel','reserve','minimum'])s[k]=+$(k).value;save('budget')}
 function alertsView(){show('Household alerts','<p>'+esc(s.stock.filter(x=>x.end&&x.end<=today()+2).map(x=>x.name+(x.end<today()?' (past date)':'')).join(', ')||'No expiry alerts')+'</p>'+btn('Check inventory','go(1)'))}
-function logItem(name,cost=0,kind='expense',category='Groceries'){s.log.unshift({id:crypto.randomUUID(),name,cost,kind,category,meal:kind==='meal',by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
+function logItem(name,cost=0,kind='expense',category='Groceries'){s.log.unshift({id:crypto.randomUUID(),at:Date.now(),name,cost,kind,category,meal:kind==='meal',by:user,date:new Date().toLocaleDateString('en-IN')});s.balance-=cost}
 function switchUser(i){user=sessionStorage.person=s.members[i];render()}
 function addMember(e){e.preventDefault();let m=$('member').value.trim();if(m&&!s.members.includes(m)){s.members.push(m);save()}}
 function edit(i){
@@ -1151,7 +1387,7 @@ function entry(mode){
 if(viewer())return
 const upload=!me?'Use a photo as a reference · Sign in on localhost for receipt scanning':mode===2?'Read an English receipt locally':visionEnabled?'Send a fridge photo to OpenAI for recognition':'Use a fridge photo as a reference · Enter visible ingredients below'
 
-show(['Add expense','Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly. You can undo it. Multi-item entries open for review.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>'+upload+'<input id="photo" type="file" accept="image/*" onchange="readPhoto(this,'+mode+')"></label><img id="reference" alt="Selected photo" hidden>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount','')+categoryField('Groceries'))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
+show(['Add expense','Ghar AI · Voice entry','Scan receipt','Scan fridge'][mode],(mode===1?voiceInfo()+'<p>Say “sabzi 450” to log ₹450 instantly, or “petrol 500 and lunch 250” to review both. Ask about spending, bills or pantry expiry.</p>'+btn('Speak now','listen()','mic')+'<textarea id="speech" placeholder="Milk 1 L, Atta 2 kg ₹160"></textarea>'+btn('Read entry','parseInput()'):mode?'<label>'+upload+'<input id="photo" type="file" accept="image/*" onchange="readPhoto(this,'+mode+')"></label><img id="reference" alt="Selected photo" hidden>':'')+'<p id="status"></p><form id="purchase">'+field('Description','description',mode===3?'Fridge items':mode?'Groceries':'','text')+(mode===3?'':field('Total paid (₹)','amount','')+categoryField('Groceries'))+'<label>Pantry items · one per line, optional<textarea id="items" placeholder="Milk, 1 L&#10;Atta, 2 kg"></textarea></label><p>Review before saving. Set expiry dates in Inventory.</p><button class="primary">Confirm entry</button></form>')
 $('purchase').onsubmit=async e=>{
 e.preventDefault()
 let added=$('items').value.split('\n').map(row=>row.split(',').map(v=>v.trim())).filter(a=>a[0]).map(([name,q])=>({name,q:q||'Check quantity'}))
@@ -1174,8 +1410,8 @@ try{await parseInput(photo,mode===3)}finally{el.disabled=false}}catch{$('status'
 async function parseInput(image,fridge){
 const status=$('status'),input=$('speech')?.value
 if(!image&&!input?.trim())return status.textContent='Speak or type a purchase first.'
-if(input&&!image&&(voicePurchase(input)||answerVoice(input)))return
-if(input&&!image&&await quickExpense(input))return
+if(input&&!image&&await handleMoney(input))return
+
 status.textContent='Reading…'
 try{
 let data=!me?{error:"Photo recognition requires the local server and an API key."}:await (await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input,image,fridge})})).json()
@@ -1218,7 +1454,7 @@ let meal=meals()[i]
 show(meal[0],potScene(meal)+'<form id="cook">'+field('Order you would have placed (₹)','order',320)+field('Extra ingredients purchased (₹)','extra',0) +mealStock(meal)+'<p id="estimate"></p><p>Excludes groceries already paid for. Confirm only after cooking. Extra cost will be logged.</p><button class="primary">Confirm meal and savings</button></form>')
 const estimate=()=>Math.max(0,$('order').value-$('extra').value)
 animateMeal();$('cook').oninput=()=>{$('estimate').textContent=cash(estimate())+' estimated avoided spending'};$('cook').oninput()
-$('cook').onsubmit=e=>{e.preventDefault();updateMealStock();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value,'meal','Food');page=1;save('entry',{meal:true,saving:estimate()})}
+$('cook').onsubmit=e=>{e.preventDefault();updateMealStock();markSavings(estimate());s.rescued++;logItem(meal[0],+$('extra').value,'meal','Food');s.log[0].saving=estimate();page=1;save('entry',{meal:true,saving:estimate()})}
 }
 window.onstorage=e=>{if(!me&&e.key==='ghar'&&e.newValue&&!document.body.classList.contains('gate')){s=JSON.parse(e.newValue);modal.close();render()}}
 boot()

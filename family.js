@@ -90,10 +90,10 @@ async function refreshAccount(){
  if(checking||!me||saving||document.hidden||document.querySelector('.voicePanel'))return
  try{
   checking=true
-  const before=accountData,data=await api('current',{version:before.version})
+  const before=accountData,data=await api('current',{version:before.version,day:before.insights?.day})
   if(data?.unchanged)return
   if(!data||data.id!==me.id)return location.reload()
-  if(!saving&&before===accountData&&data.version!==before.version&&(!modal.open||data.people.find(x=>x.id===data.id).role!==me.role)){
+  if(!saving&&before===accountData&&(data.version!==before.version||data.insights?.day!==before.insights?.day)&&(!modal.open||data.people.find(x=>x.id===data.id).role!==me.role)){
    modal.close();adopt(data);render()
   }
  }catch{}finally{checking=false}
